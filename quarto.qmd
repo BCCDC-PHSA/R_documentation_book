@@ -1,0 +1,114 @@
+# Quarto and RMarkdown
+
+## R Markdown
+
+R Markdown is a file format for making dynamic and reproducible documents with R. An R Markdown document is written in markdown (an easy-to-write plain text format) and contains chunks of embedded R code. For the basics, please read this [introduction to R Markdown](https://rmarkdown.rstudio.com/articles_intro.html).
+
+### Resources
+
+-   [Introduction to R Markdown](https://rmarkdown.rstudio.com/articles_intro.html)
+-   [R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/)
+-   [RStudio R Markdown Articles](https://rmarkdown.rstudio.com/articles.html)
+
+## Quarto
+
+Quarto is an open-source scientific and technical publishing system built on Pandoc. It is the next-generation of R Markdown, and includes new features and capabilities while at the same being able to render most existing Rmd files without modification.
+
+Some of the differences between Quarto and R Markdown are:
+
+1.  Quarto supports multiple coding languages (R, Python, Julia, and Observable), whereas R Markdown is only for R.
+2.  Quarto can be installed as a stand-alone computer program, whereas rmarkdown is an R package. The Quarto program comes bundled with RStudio, so does not require a separate installation for use with R.
+3.  Quarto documents have the extension .qmd, whereas R Markdown documents have the extension .Rmd.
+
+### Quarto resources
+
+-   [Get Started tutorials](https://quarto.org/docs/get-started/hello/rstudio.html)
+-   [Quarto Guide](https://quarto.org/docs/guide/)
+
+### Quarto presentations
+
+There is excellent documentation on Quarto presentations. [Start here](https://quarto.org/docs/presentations/).
+
+#### Resources
+
+-   [Making slides in Quarto with reveal.js](https://meghan.rbind.io/blog/quarto-slides/)
+
+## Math expressions
+
+Use \$ delimiters for inline math and \$\$ delimiters for display math. Use LaTeX syntax for mathematical operators, Greek letters, etc.
+
+### Resources
+
+-   [Math expressions in R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/markdown-syntax.html#math-expressions)
+-   [List of LaTeX mathematical symbols](https://oeis.org/wiki/List_of_LaTeX_mathematical_symbols)
+-   [LaTeX:Symbols](https://artofproblemsolving.com/wiki/index.php/LaTeX:Symbols)
+-   [Mathematics in R Markdown](https://rpruim.github.io/s341/S19/from-class/MathinRmd.html)
+
+## Formatting text
+
+### Formatting numbers in text
+
+The `sprintf()` function is useful for formatting numbers in outputs. Some situations when you might want to use `sprintf()`:
+
+-   You want all of the numbers in your text report to have 1 decimal place, but `round()` is causing some of the numbers to have no decimal places.
+
+-   You want the numbers in your text report to be formatted as scientific notation.
+
+-   You need to add leading zeros to a vector of numbers.
+
+Here are some `sprintf()` examples:
+
+```{r}
+value <- 14.49923
+
+# Display two digits after the decimal point
+sprintf("%.2f", value)
+```
+
+```{r}
+# Display two digits after the decimal point and add leading zeros before 
+# the decimal point, for a total string width of seven including the decimal
+sprintf("%07.2f", value)
+```
+
+```{r}
+# Display as scientific notation with four digits after the decimal point
+sprintf("%.4e", value)
+```
+
+```{r}
+hours <- 0:23
+
+# Add leading zeros to a total string width of two characters
+sprintf("%02d", hours)
+```
+
+```{r}
+# Add leading zeros to a total string width of three characters
+sprintf("%03d", hours)
+```
+
+`sprintf()` is a wrapper for the C function sprintf, that returns a character vector containing a formatted combination of text and variable values.
+
+This function uses the following syntax:
+
+sprintf(fmt, x)
+
+where:
+
+-   fmt: the format to use
+-   x: the value(s) to be passed into fmt (logical, integer, real or character)
+
+and fmt:
+
+-   is specified as a character string or vector
+-   parts of fmt that start with `%` will draw from x
+-   the letter(s) in fmt specify the expected object type(s) to be passed into fmt, where 'f' denotes a double precision value, 'd' denotes an integer, 'e' or 'E' denotes scientific notation, and 's' denotes character string (for more options, see `help("sprintf")`)
+
+```{r}
+#| echo: false
+
+rm(hours, value)
+```
+
+## Citations

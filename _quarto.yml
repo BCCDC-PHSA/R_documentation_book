@@ -1,0 +1,62 @@
+project:
+  type: book
+
+book:
+  title: "BCCDC R Documentation"
+  author: "BCCDC R and Python Users Group (RPUG)"
+  date: last-modified
+  date-format: "[Last modified:] YYYY-MM-DD"
+  chapters:
+    - index.qmd
+    - how-to-contribute.qmd
+    - part: "Data wrangling"
+      chapters:
+        - importing_data.qmd
+        - working_with_databases.qmd
+        - pulling_data_from_online_sources.qmd
+        - data_manipulation.qmd
+        - files_paths_folders.qmd
+        - workflow_pipelines.qmd
+    - part: "Working with spatial data"
+      chapters:
+        - vector_spatial_data.qmd
+        - raster_spatial_data.qmd
+    - part: "Data visualization"
+      chapters:
+        - plots.qmd
+        - tables.qmd
+        - maps.qmd
+    - part: "Creating outputs"
+      chapters:
+        - quarto.qmd
+        - shiny_dashboards.qmd
+        - infographics.qmd
+    - part: best_practices.qmd
+      chapters:
+        - reproducibility.qmd
+        - r_rstudio_environment.qmd
+        - organizing_files.qmd
+        - documenting_scripts.qmd
+        - path_specification.qmd
+        - coding_style.qmd
+        - creation_use_functions.qmd
+        - dependency_management.qmd
+        - bccdc_standards_outputs.qmd
+    - creating_packages.qmd
+    - advanced_methods.qmd
+    - automating_scripts.qmd
+    - version_control_git.qmd
+    - bccdc_functions_and_packages.qmd
+    - part: "Other topics"
+      chapters:
+        - learning_r.qmd
+        - troubleshooting_tips.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme: cosmo
+
+editor: visual
+

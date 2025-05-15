@@ -1,0 +1,19 @@
+# Data manipulation
+
+## Pivoting
+
+The `tidyr::pivot_longer()` and `tidyr::pivot_wider()` functions are extremely useful data manipulation tools. They are commonly used for [tidying messy datasets](https://cran.r-project.org/web/packages/tidyr/vignettes/tidy-data.html).
+
+### Resources
+
+-   <https://tidyr.tidyverse.org/reference/pivot_longer.html>
+
+-   <https://tidyr.tidyverse.org/reference/pivot_wider.html>
+
+-   <https://tidyr.tidyverse.org/articles/pivot.html>
+
+-   <https://dcl-wrangle.stanford.edu/pivot-advanced.html>
+
+-   <https://epirhandbook.com/en/pivoting-data.html>
+
+-   <https://quantifyinghealth.com/using-pivot_longer-with-names_sep-and-names_pattern-in-r/>

@@ -1,0 +1,27 @@
+# Advanced methods {#advanced-methods}
+
+## Working with large datasets
+
+### data.table and conversion from tidyverse using dtplyr package
+
+## Speed optimization
+
+(including parallelization, map, reduce operations, purrr and furrr)
+
+## Dimension reduction techniques
+
+## Machine learning
+
+## Survey data analysis
+
+(using packages such as survey, srvyr etc.)
+
+## Working with spatial data
+
+(special considerations, using sf package)
+
+## Advanced regression methods
+
+(GAMs, ggeffects etc)
+
+## CSS, HTML coding for output formatting

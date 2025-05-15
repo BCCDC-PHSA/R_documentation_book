@@ -1,0 +1,123 @@
+# Documenting scripts {#documenting-scripts}
+
+## Script Headers
+
+Every script file should start with a header that contains at least a brief description of the purpose of the script.
+
+Additional information for the header might include:
+
+-   The name of the master/main/other script that calls this script to orient people to where this script fits into a project/workflow
+-   Any data required by the script
+-   The `R version` so other people know the environment in which the script was developed. If `renv` is used, then this info is contained in the `lock.file`.
+-   The name and email address of the person most responsible for the script/project
+
+Optional information for the header includes:
+
+-   Information stored in the file system
+
+    -   The file name
+    -   The last modified date
+
+-   Information stored in the Git repository commit history (if using Git for the project)
+
+    -   The last modified date
+    -   The name and email address of the person who last modified the script
+
+### Example script header
+
+```{r, eval=FALSE}
+###############################################################################
+# Purpose: This script performs a regression analysis on the cleaned dataset
+# Script called from: scripts/main.R
+# Data used:
+#   analysis_dataset1
+#   baseline_data
+# Person most responsible: Some Body (some.body@bccdc.ca)
+###############################################################################
+```
+
+## Inline-comments
+
+-   Files named *load_data1* and *clean_analysis_dataset1* should be pretty much self-explanatory, unless there are some very strange data types that need unusual handling.
+
+-   Comments should explain what & why you are doing, not how. The code says how.\
+    Do: `# calc change scores comparing each assessment to baseline`
+
+    Don't: `# subtract baseline from each measure`
+
+-   If the comment seems to be tricky to write, ask yourself if you're trying to write code that's more clever than it needs to be. Remember: simpler code is easier to maintain, even if it looks dull.
+
+-   Include as many comments as are needed, but no more than that.
+
+-   Remove comments when they are not needed -- especially when they are outdated!
+
+-   If you need too many comments, you probably need to clean up the code. The best code is nearly self-documenting. Try writing your code as if comments weren't allowed -- and then add a few comments to explain why you are doing something when it's not obvious from the names of the functions and variables.
+
+-   Avoid redundant documentation. There is no need to extensively document what happens in a function when you are providing documentation for the main program. Document the function in the function definition.
+
+## Documenting functions {#documenting-functions}
+
+Adding documentation with your functions is a gift to your future self and collaborators. At minimum, you should include:
+
+-   A brief description of your function (summarize the goal of the function)
+-   The arguments of your function (the allowed inputs for each argument and what each parameter does)
+-   The return value (briefly describe the output of the function: what sort of object it is, and its dimensions if applicable)
+
+Feel free to use the `roxygen2` formatting package for documenting functions, even if your function is not part of an R package. The roxygen comment formatting provides a structure for function documentation, and if your function is included in an R package later on, you will have less work to do then. If you don't want to use roxygen formatting, then documenting your functions using regular comments is also good.
+
+### Example function documentation
+
+```{r, eval=FALSE}
+
+# Add together two numbers
+#
+# Arguments:
+# x = A number.
+# y = A number.
+#
+# Returns:
+# A numeric vector.
+
+add <- function(x, y) {
+  x + y
+}
+
+```
+
+### Example function documentation with roxygen
+
+```{r, eval=FALSE}
+
+#' Add together two numbers
+#' 
+#' @param x A number.
+#' @param y A number.
+#' @returns A numeric vector.
+
+add <- function(x, y) {
+  x + y
+}
+
+```
+
+### Resources
+
+-   [R Packages Function documentation](https://r-pkgs.org/man.html)
+
+-   [Roxygen Quick Reference](https://stuff.mit.edu/afs/athena/software/r/current/RStudio/resources/roxygen_help.html)
+
+## Git repository history
+
+A good Git log or history can be really useful as a place to document project development and maintenance. The commit messages in a good Git history concisely record the context for various changes made over the course of a project. For more information on Git and how to craft good commit messages, see the [version control with Git chapter](#version-control-git).
+
+## Manuals
+
+-   A short manual (even one page) is a very good idea for any code that you know will leave your hands. This includes code that you won't look at for more than 3 months but will need to reuse.
+
+-   Consider using an R markdown or Quarto document to generate the manual.
+
+-   Explain what the code is supposed to do, what data it's supposed to use, who it was for, etc.
+
+-   It can help to give a short description of the project that generated the code so that we can tell why it was written.
+
+-   If these details are covered in other places (script headers and comments, Git repository, project reports and publications), then it is probably not necessary to also create a code manual. Redundant documentation becomes neglected and outdated more easily.

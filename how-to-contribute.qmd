@@ -1,0 +1,37 @@
+# How to contribute to this book
+
+## Using Git
+
+We are using Git to facilitate collaboration on this book. To use [Git](https://git-scm.com/downloads), it will need to be installed on your computer. Git is already installed on the BCCDC Analytics Platform and Posit Workbench.
+
+The repository is [on GitHub](https://github.com/BCCDC-PHSA/R_documentation_book) under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). In order to access [the repository](https://github.com/BCCDC-PHSA/R_documentation_book), you will need to be a member of the RPUG Team under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). If you wish to be added as a member of the RPUG Team, please email [versioncontrol\@bccdc.ca](mailto:versioncontrol@bccdc.ca) or any of the RPUG chairs.
+
+If you are new to using Git, check out the chapter on [Version Control with Git](#version-control-git).
+
+## Package management
+
+This project is using `renv` for package management, initialized using R version 4.4.2.
+
+If you are new to `renv`, check out the chapter on [Dependency Management](#dependency-management).
+
+## Book and chapter structure
+
+-   This book is organized by topic into parts, chapters, and sections. Larger topic areas form the chapters, more specific sub-topics form the content of the chapters, and related chapters are grouped together in a part.
+
+-   To help keep chapters organized, when adding content to a chapter under a particular sub-topic, consider adding a heading to identify the content as one of the following:
+
+    -   Examples
+    -   Resources
+    -   Procedures
+    -   Troubleshooting tips
+    -   Some other descriptive heading of your choosing
+
+    If an appropriate heading already exists, add your content there.
+
+-   This is a living document:
+
+    -   If a topic you would like to cover is not listed, add it to an existing chapter, or add a new chapter if appropriate.
+    -   If an explanation is not clear to you, or some steps are missing, please make changes to improve the documentation.
+    -   If something is incorrect, please make the correction.
+    -   If you are working on content that will take time to complete, you can let others know by putting your name in brackets next to a sub-topic heading. This is a signal that others should hold off on adding content to that section until you have pushed your changes to the repository and removed your name from the sub-topic heading. This will hopefully prevent merge conflicts and duplication of effort.
+    -   If you want to contribute, but you want some guidance, review, or other help at any point, reach out to the BCCDC R and Python Users Group (RPUG) chat on Teams or contact one of the RPUG chairs.

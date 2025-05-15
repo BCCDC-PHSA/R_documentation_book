@@ -1,0 +1,118 @@
+# Working in the R/RStudio environments
+
+-   It is highly recommended to use the [RStudio Integrated Development Environment (IDE)](https://posit.co/products/open-source/rstudio/) when working in the R statistical programming language. It includes:
+
+    -   a console
+
+    -   syntax-highlighting editor that supports direct code execution
+
+    -   tools for plotting, history, debugging, and workspace management
+
+    -   a visual editor for R markdown / Quarto documents
+
+    -   and more
+
+-   RStudio is installed on the [Central Analytics Platform](https://your.healthbc.org/sites/BCCDCsurv/SitePages/BCCDC%20Analytics%20Platform.aspx).
+
+## RStudio settings
+
+There are a couple of reasons to change RStudio's default settings:
+
+1.  Data privacy
+
+    Prevent data from being automatically saved by RStudio in a potentially unsecure location by changing these settings within Tools -\> Global Options -\> General -\> Basic:
+
+    -   Uncheck "Restore .RData into workspace at startup"
+    -   Set "Save workspace to .RData on exit:" to "Never"
+    -   Uncheck "Always save history (even when not saving .RData)"
+
+    ![](images/r_rstudio_environment/rstudio_settings1.png)
+
+2.  Coding style
+
+    Changing some of the RStudio IDE settings can help: (1) improve coding style by automatically highlighting style issues, and (2) reduce errors by performing code diagnostics and highlighting potential issues. The following are recommended settings within Tools -\> Global Options -\> Code that you can customize according to your preferences:
+
+    -   Editing: Check "Insert spaces for tab" and set "Tab width" to 2
+    -   Display: Check "Show margin" and set "Margin column" to 80
+    -   Saving: Check "Ensure that source files end with newline"
+    -   Saving: Check "Strip trailing horizontal whitespace when saving"
+    -   Diagnostics: Check all boxes
+
+    ![](images/r_rstudio_environment/rstudio_settings2.png) ![](images/r_rstudio_environment/rstudio_settings3.png) ![](images/r_rstudio_environment/rstudio_settings4.png) ![](images/r_rstudio_environment/rstudio_settings5.png)
+
+### Resources
+
+-   [Customizing the RStudio IDE](https://support.posit.co/hc/en-us/articles/200549016-Customizing-the-RStudio-IDE)
+-   [Code Diagnostics in the RStudio IDE](https://support.posit.co/hc/en-us/articles/205753617-Code-Diagnostics)
+
+### Troubleshooting tips
+
+**RStudio hangs/freezes/gets stuck upon start up**
+
+-   [Resetting RStudio Desktop's State](https://support.posit.co/hc/en-us/articles/200534577-Resetting-RStudio-Desktop-s-State)
+
+-   Other things to check:
+
+    -   Is RStudio trying to load a really large workspace?
+    -   Is RStudio trying to load a project that uses renv and is renv searching through too many files in the project looking for dependencies? (see: https://rstudio.github.io/renv/reference/dependencies.html#ignoring-files)
+
+## Environment variables {#environment-variables}
+
+An [environment variable](https://en.wikipedia.org/wiki/Environment_variable) is a dynamic-named value that can affect the way running processes will behave on a computer. R has [a number](https://stat.ethz.ch/R-manual/R-devel/library/base/html/EnvVar.html) of environment variables that can affect an R session.
+
+There are two environment variables that must be set when working within BCCDC. These environment variables are already set on the Central Analytics Platform, so must only be set by individuals who are using R installed directly on their computer:
+
+1.  R_USER (The user's 'home' directory or default working directory)
+2.  R_LIBS_USER (Path to the user's package library, or the folder in which packages the user chooses to download and install normally get installed)
+
+Here are the steps for setting these environment variables:
+
+1.  R_USER
+
+    1.  If you do not already have a U:/R folder in your U: drive, create it now.
+
+    2.  In Windows, click 'Start' and go to 'Settings'.
+
+    3.  In the 'Find a setting' search bar, enter and select 'Edit environment variables for your account'.
+
+    4.  Under 'User variables for User Name', click on the 'New...' button.
+
+    5.  Enter R_USER as the variable name, and U:\\R as the variable value, and click the 'OK' button.
+
+        ![](images/r_rstudio_environment/r_user_env_var.png)
+
+        You will now see the R_USER variable and value under 'User variables for User Name'.
+
+    6.  Click the 'OK' button to exit the Environment Variables window.
+
+    7.  Repeat on any other computers you use within BCCDC. This only needs to be done once per computer. This environment variable is already set on the Central Analytics Platform.
+
+2.  R_LIBS_USER
+
+    After setting the R_USER environment variable, set R_LIBS_USER within a .Renviron file saved in U:/R:
+
+    1.  You can create or edit a user-level .Renviron file either manually using a text editor, or using the `usethis` package by typing the following into the console in RStudio:
+
+        ```{r, eval=FALSE}
+        usethis::edit_r_environ(scope = "user")
+        ```
+
+    2.  Add this to your .Renviron file on a new line: `R_LIBS_USER=${R_USER}/Library/%v`
+
+    3.  Verify that the path to this file is 'U:/R/.Renviron', save the file, and restart R so the changes take effect.
+
+    4.  If you have packages installed in U:/R/Library, move them into the R version-specific folder that will have been created within U:/R/Library when you restarted R in the previous step.
+
+The benefit of setting the R_LIBS_USER environment variable in a .Renviron file saved in U:/R is now this variable will override any existing values of R_LIBS_USER on any BCCDC computer, as long as the R_USER variable is set to U:/R. The %v part of the path ensures an R version-specific library folder is created and/or used automatically when you start a new R session. Setting this R version-specific path for R_LIBS_USER is a prerequisite for using [the `renv` package for package management](#renv).
+
+### Resources
+
+-   [.libPaths documentation](https://stat.ethz.ch/R-manual/R-devel/library/base/html/libPaths.html)
+
+-   [What They Forgot to Teach You About R: R Startup](https://rstats.wtf/r-startup.html)
+
+-   [usethis edit_r_environ() documentation](https://usethis.r-lib.org/reference/edit.html)
+
+-   [Initialization at Start of an R Session](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html)
+
+-   [Managing R with .Rprofile, .Renviron, Rprofile.site, Renviron.site, rsession.conf, and repos.conf](https://support.posit.co/hc/en-us/articles/360047157094-Managing-R-with-Rprofile-Renviron-Rprofile-site-Renviron-site-rsession-conf-and-repos-conf)

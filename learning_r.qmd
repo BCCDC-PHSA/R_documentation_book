@@ -1,0 +1,21 @@
+# Resources for learning R
+
+-   [Big Book of R (300+ resources for learning R)](https://www.bigbookofr.com/index.html)
+
+-   [Hands-On Programming with R](https://rstudio-education.github.io/hopr/)
+
+-   [The Epidemiologist R Handbook](https://epirhandbook.com/en/index.html)
+
+-   [The R Inferno (pdf book)](https://www.burns-stat.com/pages/Tutor/R_inferno.pdf)
+
+-   [Video playlist: Graphs and Descriptive Statistics with R](https://www.youtube.com/playlist?list=PLqzoL9-eJTNDsdghuYR70d01YVGIBs29N)
+
+-   [Video playlist: Three-in-one compilation of R Basics and Beyond](https://www.youtube.com/playlist?list=PLkkleDPMR2sU2Y6H4fDBi9msOarZWOcBB)
+
+-   [UBC STAT545 course website](https://stat545.stat.ubc.ca/course/)
+
+-   [How to learn R as a SAS user: guide from Posit](https://posit.co/blog/how-to-learn-r-as-a-sas-user/)
+
+## Courses
+
+-   [The Global Research and Analyses for Public Health (GRAPH) courses](https://thegraphcourses.org/courses-portal/)

@@ -1,0 +1,136 @@
+# Organizing project files
+
+Organization of program directories can be crucial in making workflows efficient. Any individual asked to pick up a project should be able to locate immediately where any pieces of code, data or programmatically generated results are stored.
+
+The standard layout for directories associated with a project *Project_Name* is shown in the box below:
+
+::: greybox
+*Project_Name*
+
+-   *Project_Name.Rproj*
+-   Scripts
+    -   load\_*data1*.R
+    -   load\_*data2*.R
+    -   load\_*data3*.R
+    -   master.R
+    -   clean\_*analysis_dataset_1*.R
+    -   clean\_*analysis_dataset_2*.R
+    -   fn\_*action_word1*.R
+    -   fn\_*action_word2*.R
+    -   do\_*analysis_the_first*.R
+    -   do\_*analysis_the_second*.R
+-   Data
+    -   *data1.csv*
+    -   *data2.xls*
+    -   *data3.txt*
+-   Outputs
+    -   result\_*file_the_first.pdf*
+    -   result\_*file_the_second.html*
+    -   result\_*file_the_third.txt*
+    -   *output_dataset.csv*
+    -   fig\_*blue.png*
+    -   fig\_*red.pdf*
+    -   fig\_*green.wmf*
+-   Documents
+    -   *Data dictionary*
+    -   *Project documentation*
+    -   *Analysis plan*
+    -   *Spec docs*
+    -   *Draft report*
+    -   *Final report*
+    -   *Etc.*
+
+Text in italics is to be changed according to the specific project. Other text is recommended.
+:::
+
+## RStudio projects
+
+-   We recommend you create an RStudio project for your project.
+
+-   Save the RStudio Project file (e.g. *Project_Name.Rproj*) at the top level of the directory so that it is associated with the entire project directory rather than just the scripts directory.
+
+-   An RStudio project has its own directory, workspace, history and source documents so different analyses that you are working on are kept completely separate from each other.
+
+-   When you open a project (using File/Open Project in RStudio or by double--clicking on the .Rproj file outside of RStudio), the working directory will automatically be set to the directory that the .RProj file is located in. You can then use relative file paths instead of absolute file paths. This makes your project portable and makes collaboration easier.
+
+-   Within the RStudio IDE, you can easily create a local Git repository for your Rstudio project directory as long as Git is installed on the computer you are using.
+
+-   Nesting a new RStudio project within an existing RStudio project can be done, but a new git repository cannot be nested within an existing git repository. Keep this in mind when organizing and setting up your project.
+
+### Resources
+
+-   <https://support.posit.co/hc/en-us/articles/200526207-Using-RStudio-Projects>
+
+-   [Project-oriented workflow](https://www.tidyverse.org/blog/2017/12/workflow-vs-script/)
+
+-   [An Introduction to R: Projects in RStudio](https://intro2r.com/rsprojs.html)
+
+-   [The Epidemiologist R Handbook: R projects](https://epirhandbook.com/en/r-projects.html)
+
+-   [R for Epidemiology: R projects](https://www.r4epi.com/r-projects.html)
+
+-   [RStudio Projects and Working Directories: A beginner's guide](https://martinctc.github.io/blog/rstudio-projects-and-working-directories-a-beginner%27s-guide/)
+
+## Scripts (or Code)
+
+Scripts with a name starting with *load* should do just that: load input data file(s) from the project-specific Data directory or from outside data sources like a database. No cleaning up, no joining, no renaming, etc. Just load.
+
+Scripts with a name starting with *clean* should take data structures created by the loading programs and combine them, join them, rename things in them, etc. to create a dataset that is ready for analysis with no further data manipulation needed.
+
+Scripts with a name starting with *fn* or *func* should define one or more functions. Typically, functions should *do* something; hence, the name of the function will usually be an action word.
+
+The script named *master* or *main* should consist of:
+
+-   Helpful header info (see [Documenting scripts](#documenting-scripts))
+
+-   Global variables
+
+-   Library calls loading the libraries/packages needed for the complete job
+
+-   Meta variables useful for defining where data is kept and where results are stored (paths, dates, etc.)
+
+-   Series of calls to subscripts (load, clean, fn, and do scripts)
+
+## Data
+
+The Data folder contains the source data and any other reference data for the script to run. When the data file contains identifiable patient data, a link/shortcut to the file residing in the Central Data Repository could be included here (or simply referenced in the *load* script(s)).
+
+Note that the one kind of output file that might be stored in this folder is a master data file, if an output of the script is a merged dataset that would be input by the script the next time it is run.
+
+## Documents
+
+The Documents folder should contain informational and metadata files such as:
+
+-   Data dictionary
+-   Code documentation
+-   Analysis plan
+-   Project plan
+-   Data sharing agreement
+
+## Outputs (or Results)
+
+Having a standardized method for storing results makes results much more reproducible. It will also be much easier for another programmer to find things that have been used in reports, for example.
+
+The key ideas:
+
+1.  Always keep results in the same Outputs or Results directory.
+
+2.  Always use code statements to generate results. For example, don't use menus to "Save to file?" any results, intermediate data sets, or figures that you need to keep.
+
+3.  Always use a unique filename for any result (at least, unique within the project). That makes it easy to search all code looking for the statements that generated the result.
+
+4.  Ideally, insert header/footer information into the result to encode the date on which the result was generated and the file which generated it.
+
+5.  Use R Markdown or Quarto documents to produce fully reproducible reports, papers, etc.
+
+## Sub-folders
+
+Larger projects often have multiple sections or sub-analyses, and it can be helpful to further organize the folder types listed above using sub-folders. For example, the scripts, data, and outputs folders could all have the following sub-folders:
+
+-   *sub_analysis_1*
+
+-   *sub_analysis_2*
+
+-   etc.
+
+(substitute more descriptive names as appropriate for your project)

@@ -1,0 +1,175 @@
+# Working with databases in R
+
+-   A lot of the data we work with are stored in databases i.e.
+
+    -   PHRDW
+    -   PANDA
+
+-   Packages for [working with databases in R](https://solutions.posit.co/connections/db/) include:
+
+    -   DBI
+    -   odbc
+    -   dplyr / dbplyr
+
+## Database terminology
+
+-   DBMS: Database Management Systems (DBMS) are software systems used to store, retrieve, and run queries on data. A DBMS serves as an interface between an end-user and a database, allowing users to create, read, update, and delete data in the database.
+
+-   ODBC: Open Database Connectivity is a Microsoft C programming language interface that makes it possible for applications to access data from a variety of DBMSs.
+
+-   SQL: Structured Query Language is a standard language for storing, manipulating and retrieving data in databases.
+
+## General steps when working with databases
+
+1.  Connect to the database
+2.  Query the database and run database transformations using SQL Engine
+3.  Collect a targeted dataset into R
+4.  Disconnect from the database
+5.  Use the targeted dataset for analysis, visualization, etc.
+
+![](images/working_with_databases/commercial_databases.png)
+
+## Database packages
+
+### `DBI` package
+
+-   `DBI` is a central package for working with databases.
+-   It acts as 'middle-ware' between packages to allow connectivity with the database from the user or other packages.
+-   It provides a consistent set of functions regardless of the [database type](https://solutions.posit.co/connections/db/databases/) being accessed.
+
+[`DBI` operations](https://dbi.r-dbi.org/reference/):
+
+-   connect/disconnect to the DBMS
+-   create and execute statements in the DBMS
+-   extract results/output from statements
+-   error/exception handling
+-   information (meta-data) from database objects
+-   transaction management (optional)
+
+### `odbc` package
+
+-   `odbc` provides DBI-compliant interface to connect to many commercial databases via ODBC drivers.
+-   It allows for an efficient, easy way to setup connection to any database using an ODBC driver.
+-   ODBC drivers can typically be downloaded from your database vendor.
+
+### `dplyr` / `dbplyr` packages
+
+-   The goal of `dbplyr` is to automatically generate SQL from `dplyr` verbs.
+-   `dbplyr` isn't able to translate everything; it focuses on `SELECT` statements.
+-   The resulting SQL is executed in the database, not in R.
+-   `dplyr` never pulls data into R unless you explicitly ask for it.
+-   `dplyr` delays doing any work until the last possible moment: it collects together everything you want to do and then sends it to the database in one step.
+
+## Working with databases example
+
+```{r}
+#| eval: false
+
+# Load packages
+
+library(tidyverse)
+library(lubridate)
+library(DBI)
+library(odbc)
+library(dbplyr)
+
+################################################################################
+# Connect to database
+
+con <- DBI::dbConnect(drv = odbc::odbc(),
+                      driver = "ODBC Driver 17 for SQL Server",
+                      # the server hostname
+                      server = "server\\address",
+                      # the database on the server
+                      database = "database_name",
+                      # use Windows Authentication; authorization is handled
+                      # by SQL server
+                      trusted_connection = "YES")
+
+################################################################################
+# Explore objects and columns in the database
+
+# Top level objects
+odbc::odbcListObjects(connection = con)
+
+# Schemata in a catalog
+odbc::odbcListObjects(connection = con, 
+                      catalog = "database_name")
+
+# Tables in a schema
+odbc::odbcListObjects(connection = con, 
+                      catalog = "database_name", 
+                      schema = "schema_name")
+
+# Columns in a table
+odbc::odbcListColumns(connection = con, 
+                      catalog = "database_name",
+                      schema = "schema_name",
+                      table = "table_name") %>%
+  pull(name) %>%
+  head(10)
+
+################################################################################
+# Query the database
+
+# Define parameters for the query
+start_date <- ymd("2017-01-01")
+end_date <- ymd("2022-12-31")
+
+# Construct an SQL query using dplyr verbs
+query <- tbl(src = con, 
+             dbplyr::in_schema(schema = "schema_name", 
+                               table = "table_name")) %>%
+  filter(death_date >= local(start_date),
+         death_date <= local(end_date)) %>%
+  group_by(death_date) %>%
+  summarise(count = n())
+
+# look at the SQL that was generated
+show_query(query)
+
+################################################################################
+# Collect a targeted dataset into R
+
+daily_deaths <- tbl(src = con, 
+                    dbplyr::in_schema(schema = "schema_name", 
+                                      table = "table_name")) %>%
+  filter(death_date >= local(start_date),
+         death_date <= local(end_date)) %>%
+  group_by(death_date) %>%
+  summarise(count = n()) %>%
+  collect()
+
+################################################################################
+# Collect data using SQL directly instead of dplyr / dbplyr
+
+DBI::dbFetch(odbc::dbSendQuery(conn = con,
+                               statement = "SELECT TOP (5) 
+                               [registration_date], [age_value], [age_unit_type_description]
+                               FROM [schema_name].[table_name]"))
+
+################################################################################
+# Write to a database (assuming you have read/write access to the database)
+
+table_id <- DBI::Id(schema = "schema_name", 
+                    table = "my_new_table_name")
+
+DBI::dbWriteTable(conn = con, 
+                  name = table_id, 
+                  value = my_data_object, 
+                  overwrite = T)
+
+################################################################################
+# Disconnect from the database
+
+DBI::dbDisconnect(con)
+
+rm(con)
+
+```
+
+## Resources
+
+-   [Posit Best Practices in Working with Databases](https://solutions.posit.co/connections/db/)
+-   [DBI package](https://dbi.r-dbi.org/)
+-   [dbplyr package](https://dbplyr.tidyverse.org/index.html)

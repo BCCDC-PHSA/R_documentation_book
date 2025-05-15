@@ -1,0 +1,185 @@
+# Troubleshooting tips
+
+![](images/troubleshooting_tips/debugging.jpg)
+
+## Dealing with errors
+
+-   The RStudio IDE helps you find syntax errors. For information on relevant settings within RStudio, see the [best practices chapter](#best-practices).
+
+-   Carefully read the error message
+
+-   Clear objects from the workspace, restart R, and make sure code is run in the right order
+
+-   Isolate the source of the error (which piece of code?)
+
+-   Read the documentation of functions you are using (PRO-TIP: to launch function documentation, put your cursor in a function name within a script and press F1, or start typing a function name in the console and press F1. Or type `help(function_name)` or `?function_name` in the console.)
+
+-   Check for package conflicts (e.g. `terra::extract()` versus `tidyr::extract()`)
+
+-   Google the error message
+
+    -   Remove anything that is specific to your situation from the error message
+
+    -   If applicable, add the name of the relevant package and/or function to your search
+
+-   Check the underlying code of a function (PRO-TIP: to open the code for a function in a new window, put your cursor in a function name within a script and press F2, or start typing a function name in the console and press F2)
+
+-   Confirm that:
+
+    -   The function you are using is meant to do what you thought it was
+
+    -   You are providing the arguments the function expects
+
+    -   You have specified all required arguments and that any defaults you accepted are appropriate for your purpose
+
+## Isolating the source of the error
+
+-   Often this means running the code line by line
+
+-   Use CTRL F to find certain words or object names in your code
+
+-   Sometimes you need to return to a certain place in the code multiple times to test possible solutions. Ways to make this easier:
+
+    -   Set up a temporary script that defines the objects you need to jump into a function
+
+    -   If you're troubleshooting an error in the middle of a process that takes a long time to run, save temporary data objects so you can jump right into working on the error and will be able to start over without having to run everything again
+
+    -   When doing a repeated task using an apply function or purrr function, print the input value within the apply or purrr function to help identify where the issue occurred
+
+## Dealing with silent errors
+
+(when R did exactly what you asked it to, but the result was not as you intended)
+
+-   Check your outputs
+
+    -   Do the numbers make sense?
+
+    -   Visualize your data
+
+-   Print objects a lot
+
+-   Print messages to help verify data quality within your function or code (e.g. print the number of rows you have in an object so you can check against how many you expect to have)
+
+-   Pick some rows and follow the data through your process, checking if each step produced what you expect
+
+## Doing something new or unfamiliar
+
+-   As a starting place, try to find some relevant and working code from stuff you have worked on before or other people's code
+
+-   Break the problem down into smaller chunks
+
+-   Test and run your code often as you go
+
+-   When testing code, try it on a subset of your data first to catch problems before running it on the entire data set
+
+-   Guess and check, repeat, keeping track of what you tried
+
+-   When searching the internet for solutions, change up your search terms if you're not getting anything helpful back. If you're not sure of the best way to describe your problem for the search engine, ask for help.
+
+## Other tips
+
+-   Take a break!
+
+-   Explain the code, line by line, to a rubber duck (or a pet, or a photo, or anything really)
+
+-   Read the code aloud (WFH-friendly option)
+
+-   Set a time limit for troubleshooting, after which you will take a break, try to find a workaround instead of a solution, ask for help, or try some other strategy
+
+-   Document your steps and the solution
+
+-   Follow [best practices for coding and organizing your project](https://your.healthbc.org/sites/R_Users/BCCDC%20R%20Documentation/best-practices.aspx)
+
+-   Learn about automated testing or unit testing using [the `testthat` package](https://testthat.r-lib.org/)
+
+## Phone a friend (aka ask for help)
+
+-   Explain what you’re trying to do
+
+-   Show the code that’s giving the error
+
+-   Show the entire stack trace including the error message
+
+-   Explain a few things that you’ve tried already and why they didn’t work
+
+-   Include a minimal reproducible example, including:
+
+    -   The required packages
+
+    -   A sample dataset (`dput()` can help with this)
+
+    -   Code needed to reproduce the error or problem
+
+    -   Information on your R environment (use `sessionInfo()`)
+
+-   Ask your colleagues, or post your question and reproducible example on Stack Overflow, Stack Exchange or GitHub Issues
+
+## Phone an AI
+
+-   Before using GenAI tools at work, be sure to read and understand [PHSA's interim GenAI direction and guidance document](https://pod.phsa.ca/workplace-resources/computers/artificial-intelligence/Documents/PHSAGenAIGuidance.pdf) and the page on [Artificial Intelligence in Research](http://www.phsa.ca/researcher/resources/artificial-intelligence).
+
+-   Never input sensitive information into a GenAI tool. 
+
+-   It can be useful to ask an AI coding questions that do not include any PHSA/BCCDC information or data. However, you should always manually check the logic of the code, manually review the code to optimize any inefficiencies, and refer to other documentation for the most up-to-date information on packages and tools. 
+
+## Functions that are useful when troubleshooting
+
+-   `head()`
+
+-   `str()`
+
+-   `class()`
+
+-   `length()` or `dim()`
+
+-   `setdiff()`
+
+-   `sum(condition)`
+
+-   `any(condition)` or `all(condition)`
+
+## [Debugging with the RStudio IDE](https://support.posit.co/hc/en-us/articles/205612627-Debugging-with-the-RStudio-IDE)
+
+-   Editor breakpoints
+
+-   `browser()` breakpoints
+
+-   `debugonce()`, `debug()` and `undebug()` to stop when a function executes
+
+-   Debug On Error options
+
+## [CompTIA Troubleshooting Methodology](https://www.comptia.org/blog/troubleshooting-methodology)
+
+-   Identify the problem
+
+-   Establish a theory of probable cause
+
+-   Test the theory to determine the cause
+
+-   Establish a plan of action to resolve the problem and identify potential effects
+
+-   Implement the solution or escalate as necessary
+
+-   Verify full system functionality and, if applicable, implement preventive measures
+
+-   Document findings, actions, outcomes and lessons learned
+
+## Relevant xkcd
+
+[![](images/troubleshooting_tips/wisdom_of_the_ancients.png)](https://xkcd.com/979/)
+
+## Resources
+
+-   [Reproducible Data Science: Troubleshooting in R](https://ecorepsci.github.io/reproducible-science/troubleshooting.html)
+
+-   [R for Graduate Students: Troubleshooting Error Messages](https://bookdown.org/yih_huynh/Guide-to-R-Book/trouble.html)
+
+-   [An Introductory Guide to Troubleshooting Errors](https://jhudatascience.org/intro_to_r/resources/debugging_guide.pdf)
+
+-   [Advanced R: Debugging](https://adv-r.hadley.nz/debugging.html)
+
+-   [Debugging Shiny applications](https://shiny.posit.co/r/articles/improve/debugging/)
+
+-   [10 Debugging Tips for Beginners: How to Troubleshoot and Fix Your Code Without Pulling Your Hair Out](https://blog.hartleybrody.com/debugging-code-beginner/)
+
+-   [How to Troubleshoot R Code](https://help.qresearchsoftware.com/hc/en-us/articles/4413550242575-How-to-Troubleshoot-R-Code)

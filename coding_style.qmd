@@ -1,0 +1,72 @@
+# Coding style {#coding-style}
+
+"Good coding style is like correct punctuation: you can manage without it, butitsuremakesthingseasiertoread."
+
+This is from [the tidyverse style guide](https://style.tidyverse.org/index.html). Please read it and review it periodically! The Analyses chapters are the key ones to read for general coding style. The Packages chapters are not relevant unless you are developing R packages.
+
+If you are collaborating with colleagues on code using Git, it is even more important to use a consistent coding style among your team. This can help to minimize merge conflicts! 
+
+As with styles of punctuation, there are many possible variations of coding styles. Some other R coding style guides out there are similar to the [the tidyverse style guide](https://style.tidyverse.org/index.html), but they disagree on particular items of style (i.e. [Google's R Style Guide](https://google.github.io/styleguide/Rguide.html), [INBO Styleguide for R code](https://inbo.github.io/tutorials/tutorials/styleguide_r_code/)). Here are some key areas of agreement:
+
+-   strive to limit your code to 80 characters per line
+
+    -   split the command over multiple lines if the command is longer than 80 characters
+
+-   use spaces to make the text easier to read, just like in written English and other natural languages
+
+    ```{r}
+    #| eval: false
+
+    # Good
+    average <- mean(feet / 12 + inches, na.rm = TRUE)
+
+    # Bad
+    average<-mean(feet/12+inches,na.rm=TRUE)
+    ```
+
+-   object names should be concise and meaningful
+
+-   generally, variable names should be nouns and function names should be verbs
+
+    ```{r}
+    #| eval: false
+
+    # Good
+    example_text <- example_function(
+      first_argument = "Some text",
+      second_argument = "More text"
+    )
+
+    # Bad
+    some.really.long.dot.separated.name <- MyCoolFunction(FirstArgument = 'Some text', second.argument = 'More text')
+    ```
+
+-   use `<-`, not `=`, for assignment
+
+-   always put the new variable on the left and never use `->`
+
+-   use `=` only for passing arguments in a function
+
+-   use `"`, not `'`, for quoting text
+
+If you have written a lot of R code, and you were not previously aware of these kind of style conventions, don't despair. Here are some general guidelines:
+
+-   It is not necessary to go back and change existing code
+
+-   Strive to apply the style guide to new or revised R code, especially for code that is intended to be used by other R users
+
+-   Use the features in RStudio to automatically highlight style issues
+
+## styler package
+
+The [styler R package](https://styler.r-lib.org/index.html) formats your code according to the [tidyverse style guide](https://style.tidyverse.org/). You can format sections of code, entire scripts, all of the files in a directory, or all of sources files of an R package. There is integration with the RStudio IDE in the "Addins" drop-down menu. You can also customize the style configurations applied or supply your own style guide. See the excellent package documentation [here](https://styler.r-lib.org/index.html).
+
+## Resources
+
+-   [the tidyverse style guide](https://style.tidyverse.org/index.html)
+
+-   [Google's R Style Guide](https://google.github.io/styleguide/Rguide.html)
+
+-   [INBO Styleguide for R code](https://inbo.github.io/tutorials/tutorials/styleguide_r_code/)
+
+-   [Coding style, coding etiquette](https://blog.r-hub.io/2022/03/21/code-style/)

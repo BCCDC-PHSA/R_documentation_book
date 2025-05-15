@@ -1,0 +1,7 @@
+# Workflow pipelines
+
+## Iteration
+
+### Resources
+
+-   Video: [How to purrr](https://youtu.be/nd-Y8b22YaQ)

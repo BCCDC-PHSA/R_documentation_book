@@ -1,0 +1,23 @@
+# BCCDC standards for outputs
+
+## Colours
+
+Standard colours for BCCDC-produced graphs and charts can be found [here](https://your.healthbc.org/sites/BCCDCsurv/_layouts/15/start.aspx#/SitePages/Standard%20Practice%20-%20Colours%20for%20Charts%20and%20Graphs.aspx), and go to the [chapter on BCCDC packages](#BCCDC-packages) to learn about the in-house R function.
+
+## File format and size
+
+To choose the appropriate combination of file format and size, you should miminize file size without compromising image quality. The image format and DPI will depend on the publication requirements if specified. If not specified you can use the following as a rough guide:
+
+-   For webpage images: match the size of the output (do not scale), use png or jpeg images with \~100-150 DPI.
+
+-   For emailing: reduce file size if possible to under 1MB. PDF, png or jpeg are common formats to use.
+
+-   For presentations: match the aspect ratio of the slides, and use 300 DPI.
+
+-   For reports/publications: follow the publication's guides if available. If scaling is likely to occur, you can pick a vector image format which should allow scaling without pixilation (for example EMF or PDF).
+
+### Resources
+
+-   [Resolution and DPI](https://explore.psl.eu/en/tools-and-training/tutorials/resolution-and-dpi)
+
+-   [Image formats](https://explore.psl.eu/en/tools-and-training/tutorials/image-formats)

@@ -1,0 +1,9 @@
+# Best practices {#best-practices}
+
+This section describes some practices that are generally accepted as being correct, most effective, and most efficient when working in the R statistical programming language specifically and in a collaborative programming environment with colleagues more generally. A couple of considerations:
+
+-   This chapter is not meant to be overly prescriptive. Understanding *why* these are best practices and implementing the overarching principles in your work is more important than rigidly conforming to a set of rules.
+
+-   Practices have to be *practised*. Practising anything takes time and effort to develop habits and skills. Iterate until you get there.
+
+Some of the content in this chapter was taken/updated from [a document](https://your.healthbc.org/sites/BCCDCsurv/SiteAssets/SitePages/Programming%20Standards%20and%20Guidance/Programming%20Guidance.docx) originally created by Mike Coss.

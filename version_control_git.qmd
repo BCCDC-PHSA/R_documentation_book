@@ -1,0 +1,270 @@
+# Version control with Git {#version-control-git}
+
+## What is version control?
+
+-   A system that records changes to a file or set of files over time.
+
+With a version control system, you can:
+
+-   collaborate with your colleagues more easily
+
+-   revert specific files or the entire project to a previous state
+
+-   compare changes over time
+
+-   see the history of changes (when/what/who/why)
+
+-   find it easier to break up and structure the coding process
+
+-   experiment with code more easily without worrying about breaking everything
+
+-   and more...
+
+## What is Git?
+
+-   Git is the open source software that enables the version tracking and distribution.
+
+-   Version control systems like Git are distributed, meaning that every user essentially has a full backup of the main server repository.
+
+-   There is no single point of failure with Git unless there is only a single copy of the repository.
+
+![](images/version_control_git/distributedVCS.png)
+
+-   The server computer at the top of the image above can take different forms:
+
+    -   It can be 'in the cloud'. An example of this is GitHub.
+
+    -   It can be on an in-house server. An example of this would be a PHSA server running GitLab (this is the option currently in development).
+
+    -   It can be a network drive. An example of this would be a bare repository in a folder on our BCCDC network drive (this is the option that is currently in place).
+
+-   Computer A and Computer B in the image have both cloned the repository from the server computer. This means that Git on each computer received a full copy of nearly all data that the server has (by default), including every version of every file for the history of the project, and Git is configured to push and pull new changes going forward.
+
+## How to interact with Git
+
+-   Command-line
+
+-   A GUI (graphical user interface)
+
+    -   RStudio
+
+    -   Many GUI clients to choose from:
+
+        <https://git-scm.com/downloads/guis/>
+
+## Cloning a repository
+
+1.  Open Git Bash or Git CMD. If you are using the Central Analytics Platform (CAP), you will need to use Git Bash from within RStudio. To do this, go to the Terminal tab (usually located beside the Console tab). By default the Terminal tab is set to open Git Bash, but if a different kind of terminal opens instead, you can change this within Global Options under 'Terminal' and the 'New terminals open with:\` option. You can also use Git Bash from within RStudio on a regular computer, or you can open Git Bash or Git CMD outside of RStudio from the Start Menu.
+
+2.  Navigate to the folder where you want your local repository to be created, for example:
+
+    ```{r, eval=FALSE}
+    cd U:\Code
+    ```
+
+3.  Clone the repository. The following command clones the remote repository specified by the file path to a new folder U:\\Code\\my_new_repo:
+
+    ```{r, eval=FALSE}
+    git clone "path_or_URL_to_remote_repository" my_new_repo
+    ```
+
+4.  Open the RStudio project in your new local repository (or create one if it doesn't already have one), and you should now see a 'Git' tab up near the Environment and History tabs in RStudio. From the 'Git' tab, you can do all git-related actions. There are some git GUI buttons, and clicking on 'More' and 'Shell' will open a Git Bash terminal window in which you can execute any git command.
+
+## The basic Git workflow
+
+1.  You pull changes from the server/remote repository.
+2.  You decide on the task you are about to tackle (one way to do this is to think about and/or write down the subject line of your commit message in advance).
+3.  You modify files in your working directory and test your changes.
+4.  You stage the files, adding snapshots of them to your staging area.
+5.  You do a commit, which takes the files as they are in the staging area and stores that snapshot permanently to your local Git repository.
+6.  Repeat steps 2-5 as needed.
+7.  You pull changes again from the server repository and deal with merge conflicts (if any).
+8.  You push your changes to the server repository.
+
+## Tips for commits
+
+-   Keep your commits '[atomic](https://www.freshconsulting.com/insights/blog/atomic-commits/)' or 'digestible': each one should only do one thing.
+
+-   Try to avoid coding all day on multiple issues and then submitting one vague commit message at the end of the day.
+
+    -   If you end up coding a lot without committing, you can use the staging area to split your work into at least one commit per issue, and there are also ways to partially stage files in case some separate changes involved modifying the same files.
+
+-   It can be helpful if a team agrees on commit message conventions for style, content, and metadata.
+
+## The seven rules of a great Git commit message
+
+> *Keep in mind: [This ](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)[has ](https://www.git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project#_commit_guidelines)[all ](https://github.com/torvalds/subsurface-for-dirk/blob/master/README.md#contributing)[been ](http://who-t.blogspot.co.at/2009/12/on-commit-messages.html)[said ](https://github.com/erlang/otp/wiki/writing-good-commit-messages)[before](https://github.com/spring-projects/spring-framework/blob/30bce7/CONTRIBUTING.md#format-commit-messages).*
+
+1.  [Separate subject from body with a blank line](https://cbea.ms/git-commit/#separate)
+
+2.  [Limit the subject line to 50 characters](https://cbea.ms/git-commit/#limit-50)
+
+3.  [Capitalize the subject line](https://cbea.ms/git-commit/#capitalize)
+
+4.  [Do not end the subject line with a period](https://cbea.ms/git-commit/#end)
+
+5.  [Use the imperative mood in the subject line](https://cbea.ms/git-commit/#imperative) (**A properly formed Git commit subject line should always be able to complete the following sentence**: If applied, this commit will [*your subject line here)*]{.underline}
+
+6.  [Wrap the body at 72 characters](https://cbea.ms/git-commit/#wrap-72)
+
+7.  [Use the body to explain *what* and *why* vs. *how*](https://cbea.ms/git-commit/#why-not-how)
+
+## [Branching](https://happygitwithr.com/git-branches.html)
+
+-   Branching means that you take a detour from the main stream of development and do work without changing the main stream.
+
+-   It allows one or many people to work in parallel without overwriting each other's work.
+
+-   It allows someone working solo to work incrementally on an experimental idea, without jeopardizing the state of the main product.
+
+-   Branching in Git is very lightweight, which means creating a branch and switching between branches is nearly instantaneous.
+
+-   This means Git encourages workflows which create small branches for exploration or new features, often merging them back together quickly.
+
+### [Create a new branch](https://happygitwithr.com/git-branches.html#create-a-new-branch)
+
+You can create a new branch with `git branch`, then checkout the branch with `git checkout`. To distinguish it from the main stream of development, presumably on `main`, we'll call this a "feature branch".
+
+```{r, eval=FALSE}
+git branch issue-5
+git checkout issue-5
+```
+
+You can also use the shortcut `git checkout -b issue-5` to create and checkout the branch all at once.
+
+Once you have switched to a branch, you can commit to it as usual.
+
+### [Switching branches](https://happygitwithr.com/git-branches.html#switching-branches)
+
+You use `git checkout` to switch between branches.
+
+But what do you do if you are working on a branch and need to switch, but the work on the current branch is not complete? One option is the [Git stash](https://git-scm.com/book/en/v2/ch00/_git_stashing), but generally a better option is to safeguard the current state with a temporary commit. Here I use "WIP" as the commit message to indicate work in progress.
+
+```{r, eval=FALSE}
+git commit --all -m "WIP"
+git checkout main
+```
+
+Then when you come back to the branch and continue your work, you need to undo the temporary commit by [resetting](https://happygitwithr.com/reset.html#reset) your state. Specifically, we want a mixed reset. This is "working directory safe", i.e. it does not affect the state of any files. But it does peel off the temporary WIP commit. Below, the reference `HEAD^` says to roll the commit state back to the parent of the current commit (`HEAD`).
+
+```{r, eval=FALSE}
+git checkout issue-5
+git reset HEAD^
+```
+
+### [Merging a branch](https://happygitwithr.com/git-branches.html#merging-a-branch)
+
+Once you have done your work and committed it to the feature branch, you can switch back to `main` and merge the feature branch.
+
+```{r, eval=FALSE}
+git checkout main
+git merge issue-5
+```
+
+### Publishing a new branch to remote repository
+
+This assumes you already have a connection between your local repository and the remote repository, either by cloning the remote, or using `git remote add`. If you have a new branch in your local repository that you want to push to the remote repository, run `git push -u origin <branch_name>`. The `-u` part means set-upstream, which adds an upstream tracking reference, allowing the use of git pull and other commands for this branch.
+
+## Local repository set-up
+
+First, you need a local repository. For a solo coding project, a local repository is all you need. If you want to collaborate on coding projects with other people, then you will also need a remote repository.
+
+You can initialize a local repository for your project using RStudio. You can do this upon creation of a new RStudio project, or after an RStudio project has been created by going to Tools \> Project Options \> Git/SVN \> Set 'Version control system' to 'Git'. This will create a .git folder inside your main project folder.
+
+After you have initialized a new .git repository for your project (with or without a corresponding server repository), you will need to stage and commit all of the files that you wish for Git to track. This is also a good time to create .gitignore files to tell Git which files you do not want tracked.
+
+## Remote repository options
+
+### Remote repository on the network drive
+
+-   To initialize a new 'remote repository' on the network drive, follow these steps:
+
+    1.  Open Git Bash or Git CMD.
+
+    2.  Navigate to the drive and folder where the 'server repository' will live. For example:
+
+        ```{r, eval=FALSE}
+        cd O:/folder1/folder2/folder3/folder4/folder5/New_example_repository
+        ```
+
+    3.  Use this command to create the repository:
+
+        ```{r, eval=FALSE}
+        git init --bare
+        ```
+
+        The 'init' part of the command initializes an empty repository, and the '-\\-bare' part makes the repository 'bare'. This means that this repository will NOT be a working directory. If you look in the folder after you push a repository to this new bare & empty repository, you will not see the code files there. Instead, you will only see the folder structure of the git repository database.
+
+    4.  To push a local repository to your new empty repository, first navigate to the local repository location using the cd command.
+
+    5.  Run the following commands to 1) add the new empty bare repository created above as the server repository for your local repository, and 2) push the content of your local repository to the server repository.
+
+        ```{r, eval=FALSE}
+        git remote add origin O:/folder1/folder2/folder3/folder4/folder5/New_example_repository
+
+        git push origin master
+        ```
+
+        ### Remote repository in 'the cloud' (i.e. GitHub)
+
+If you use this option, you must ensure you are not committing ANY sensitive data or files to your repository!!!
+
+## Git Resources
+
+-   [Git documentation page](https://git-scm.com/doc)
+
+-   [RStudio Support on Version Control with Git and SVN](https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN)
+
+-   [Efficient R programming section on version control](https://bookdown.org/csgillespie/efficientR/collaboration.html#version-control)
+
+-   [Happy Git and GitHub for the useR](https://happygitwithr.com/)
+
+-   [How to undo (almost) anything with Git](https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/)
+
+-   [Oh Shit, Git!?!](https://ohshitgit.com/)
+
+-   [How to Write a Git Commit Message](https://cbea.ms/git-commit/)
+
+-   [Atomic Commits](https://www.freshconsulting.com/insights/blog/atomic-commits/)
+
+-   [Git Definitions and Terminology Cheat Sheet](https://acloudguru.com/blog/engineering/git-terms-explained)
+
+-   [Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts)
+
+-   [Git Magic](http://www-cs-students.stanford.edu/~blynn/gitmagic/pr01.html)
+
+-   [Git Ready](https://gitready.com/)
+
+-   [Git - the simple guide](https://rogerdudler.github.io/git-guide/)
+
+-   [Learn Git Branching](https://learngitbranching.js.org/): visual and interactive way to learn Git on the web
+
+## GitLab
+
+Documentation for BCCDC's internal GitLab server is [here](https://healthbc-my.sharepoint.com/:w:/g/personal/kathleen_mclean_bccdc_ca/EZ04hCW-tX1KjcWe0oCA41EBnB1hEtVWeLw5prlKj3kQ0Q?e=wsZYYJ).
+
+### External training resources
+
+#### Free resources
+
+-   [GitLab Learn courses](https://about.gitlab.com/learn/)
+
+-   [Learn GitLab in 3 Hours \| GitLab Complete Tutorial for Beginners](https://youtu.be/8aV5AxJrHDg?si=pKCMMJ2OJDEKVA5J)
+
+-   [W3schools Git and GitLab Tutorial](https://www.w3schools.com/git/default.asp?remote=gitlab)
+
+#### Paid courses
+
+-   [GitLab Learn courses](https://about.gitlab.com/learn/)
+
+### Resources
+
+-   [Reproducible research with R, RStudio and GitLab](https://matthieu-bruneaux.gitlab.io/guide-r-rstudio-git-gitlab/index.html)
+
+-   [git with RStudio and GitLab](https://vickysteeves.gitlab.io/repro-papers/git.html)
+
+-   [GitLab RStudio guide](https://about.gitlab.com/handbook/business-technology/data-team/platform/rstudio/)
+
+-   [Gitlab CI/CD](https://docs.gitlab.com/ee/ci/)
+
+-   [How to automate R analysis using CI/CD](https://jozef.io/r106-r-package-gitlab-ci/)
