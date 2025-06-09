@@ -1,0 +1,7 @@
+# Summarizing data
+
+The first thing you should do with data after importing it is to summarize it and visualize it so you know what you are working with.
+
+## Resources
+
+-   [dataxray](https://github.com/agstn/dataxray) (an interactive table interface for data summaries)

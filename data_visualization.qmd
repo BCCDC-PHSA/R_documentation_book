@@ -1,0 +1,15 @@
+# Data visualization
+
+## Colours in R
+
+-   [A detailed guide to colors in data vis style guides](https://www.datawrapper.de/blog/colors-for-data-vis-style-guides)
+
+-   [Color palettes](https://emilhvitfeldt.github.io/r-color-palettes/discrete.html)
+
+-   [paletteer](https://github.com/EmilHvitfeldt/paletteer) package
+
+-   [Creating corporate colour palettes for ggplot2](https://drsimonj.svbtle.com/creating-corporate-colour-palettes-for-ggplot2)
+
+-   [National Parks Palettes](https://github.com/kevinsblake/NatParksPalettes) package
+
+-   [PrettyCols](https://nrennie.rbind.io/blog/prettycols/introducing-prettycols/) package

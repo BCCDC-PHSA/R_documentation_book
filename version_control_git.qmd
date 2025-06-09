@@ -34,9 +34,9 @@ With a version control system, you can:
 
     -   It can be 'in the cloud'. An example of this is GitHub.
 
-    -   It can be on an in-house server. An example of this would be a PHSA server running GitLab (this is the option currently in development).
+    -   It can be on an in-house server. An example of this would be an internal server running GitLab.
 
-    -   It can be a network drive. An example of this would be a bare repository in a folder on our BCCDC network drive (this is the option that is currently in place).
+    -   It can be a network drive. An example of this would be a bare repository in a folder on our BCCDC network drive.
 
 -   Computer A and Computer B in the image have both cloned the repository from the server computer. This means that Git on each computer received a full copy of nearly all data that the server has (by default), including every version of every file for the history of the project, and Git is configured to push and pull new changes going forward.
 
@@ -205,7 +205,7 @@ After you have initialized a new .git repository for your project (with or witho
         git push origin master
         ```
 
-        ### Remote repository in 'the cloud' (i.e. GitHub)
+### Remote repository in 'the cloud' (i.e. GitHub)
 
 If you use this option, you must ensure you are not committing ANY sensitive data or files to your repository!!!
 

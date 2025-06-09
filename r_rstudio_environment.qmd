@@ -12,7 +12,7 @@
 
     -   and more
 
--   RStudio is installed on the [Central Analytics Platform](https://your.healthbc.org/sites/BCCDCsurv/SitePages/BCCDC%20Analytics%20Platform.aspx).
+-   RStudio is installed on the [BCCDC Analytics Platform](https://healthbc.sharepoint.com/sites/BCCDCDataAnalyticsServicePHSA/SitePages/R--Infrastructure.aspx).
 
 ## RStudio settings
 

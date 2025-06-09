@@ -1,5 +1,35 @@
 # Plots
 
+## Inspiration
+
+-   [The R Graph Gallery](https://r-graph-gallery.com/)
+
 ## ggplot2
 
+### ggplot2 extensions
+
+-   [ggplot2 extensions gallery](https://exts.ggplot2.tidyverse.org/gallery/)
+
+-   [ggblanket](https://davidhodge931.github.io/ggblanket/) (a package of ggplot2 wrapper functions)
+
+-   [ggtrace](https://rnabioco.github.io/ggtrace/) (provides ggplot2 geoms that allow groups of data points to be outlined or highlighted for emphasis)
+
+-   [ggforce](https://ggforce.data-imaginist.com/) (a package aimed at providing missing functionality to ggplot2)
+
+-   [geomtextpath](https://allancameron.github.io/geomtextpath/index.html) (Using geomtextpath, your text can follow any path, and will remain correctly spaced and angled, even if you change the size and aspect ratio of your plotting device.)
+
+-   [ggside](https://github.com/jtlandis/ggside) (This package allows the user to add graphical information about one of the main panel’s axis.)
+
+-   [ggpval](https://cran.r-project.org/web/packages/ggpval/vignettes/ggpval.html) (allows you to perform statistic tests and add the corresponding p-values to ggplots automatically)
+
+-   [ggcorset](https://cran.r-project.org/web/packages/ggcorset/vignettes/corset_plot_intro.html) (Corset plots are a visualization technique used to visualize repeat measures at 2 time points (such as pre- and post- data).)
+
+### Resources
+
+-   [Plotting background data for groups with ggplot2](https://drsimonj.svbtle.com/plotting-background-data-for-groups-with-ggplot2)
+
 ## plotly
+
+## Resources
+
+-   [ganttrify](https://github.com/giocomai/ganttrify) (package that facilitates the creation of nice-looking Gantt charts)

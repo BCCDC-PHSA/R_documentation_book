@@ -14,6 +14,6 @@ The `tidyr::pivot_longer()` and `tidyr::pivot_wider()` functions are extremely u
 
 -   <https://dcl-wrangle.stanford.edu/pivot-advanced.html>
 
--   <https://epirhandbook.com/en/pivoting-data.html>
+-   <https://epirhandbook.com/en/new_pages/pivoting.html>
 
 -   <https://quantifyinghealth.com/using-pivot_longer-with-names_sep-and-names_pattern-in-r/>

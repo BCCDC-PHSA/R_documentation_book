@@ -1,5 +1,9 @@
 # Tables
 
+## Inspiration
+
+-   [RStudio Community Table Gallery](https://forum.posit.co/c/irl/table-gallery/64)
+
 ## gt
 
 ## flextable

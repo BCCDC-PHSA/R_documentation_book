@@ -65,9 +65,9 @@ Text in italics is to be changed according to the specific project. Other text i
 
 -   [An Introduction to R: Projects in RStudio](https://intro2r.com/rsprojs.html)
 
--   [The Epidemiologist R Handbook: R projects](https://epirhandbook.com/en/r-projects.html)
+-   [The Epidemiologist R Handbook: R projects](https://epirhandbook.com/en/new_pages/r_projects.html)
 
--   [R for Epidemiology: R projects](https://www.r4epi.com/r-projects.html)
+-   [R for Epidemiology: R projects](https://www.r4epi.com/chapters/r_projects/projects)
 
 -   [RStudio Projects and Working Directories: A beginner's guide](https://martinctc.github.io/blog/rstudio-projects-and-working-directories-a-beginner%27s-guide/)
 

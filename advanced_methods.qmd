@@ -16,12 +16,18 @@
 
 (using packages such as survey, srvyr etc.)
 
-## Working with spatial data
-
-(special considerations, using sf package)
-
 ## Advanced regression methods
 
 (GAMs, ggeffects etc)
 
 ## CSS, HTML coding for output formatting
+
+## Resources
+
+-   [Advanced R](https://adv-r.hadley.nz/)
+
+-   [easystats: An R Framework for Easy Statistical Modeling, Visualization, and Reporting](https://easystats.github.io/easystats/index.html)
+
+    easystats is a collection of R packages, which aims to provide a unifying framework to tame, discipline, and harness the scary R statistics and their pesky models.
+
+-   [performance](https://easystats.github.io/performance/index.html) package (provides utilities for computing indices of model quality and goodness of fit)

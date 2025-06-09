@@ -4,7 +4,7 @@
 
 We are using Git to facilitate collaboration on this book. To use [Git](https://git-scm.com/downloads), it will need to be installed on your computer. Git is already installed on the BCCDC Analytics Platform and Posit Workbench.
 
-The repository is [on GitHub](https://github.com/BCCDC-PHSA/R_documentation_book) under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). In order to access [the repository](https://github.com/BCCDC-PHSA/R_documentation_book), you will need to be a member of the RPUG Team under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). If you wish to be added as a member of the RPUG Team, please email [versioncontrol\@bccdc.ca](mailto:versioncontrol@bccdc.ca) or any of the RPUG chairs.
+The repository is [on GitHub](https://github.com/BCCDC-PHSA/R_documentation_book) under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). In order to access [the repository](https://github.com/BCCDC-PHSA/R_documentation_book), you will need to be a member of the RPUG Team under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). If you wish to be added as a member of the RPUG Team, please email any of the RPUG chairs.
 
 If you are new to using Git, check out the chapter on [Version Control with Git](#version-control-git).
 

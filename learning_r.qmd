@@ -16,6 +16,12 @@
 
 -   [How to learn R as a SAS user: guide from Posit](https://posit.co/blog/how-to-learn-r-as-a-sas-user/)
 
+-   [Posit Cheatsheets](https://posit.co/resources/cheatsheets/)
+
+-   [Posit Videos](https://posit.co/resources/videos/)
+
+-   [R for Data Science](https://r4ds.hadley.nz/)
+
 ## Courses
 
 -   [The Global Research and Analyses for Public Health (GRAPH) courses](https://thegraphcourses.org/courses-portal/)

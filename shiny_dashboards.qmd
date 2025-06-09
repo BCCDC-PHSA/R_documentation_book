@@ -1,1 +1,7 @@
 # Shiny dashboards
+
+## Resources
+
+-   [Awesome Shiny Extensions](https://github.com/nanxstats/awesome-shiny-extensions)
+
+-   [htmlwidgets for R gallery](https://gallery.htmlwidgets.org/)

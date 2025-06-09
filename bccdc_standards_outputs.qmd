@@ -2,7 +2,7 @@
 
 ## Colours
 
-Standard colours for BCCDC-produced graphs and charts can be found [here](https://your.healthbc.org/sites/BCCDCsurv/_layouts/15/start.aspx#/SitePages/Standard%20Practice%20-%20Colours%20for%20Charts%20and%20Graphs.aspx), and go to the [chapter on BCCDC packages](#BCCDC-packages) to learn about the in-house R function.
+Standard colours for BCCDC-produced graphs and charts can be found [here](https://healthbc.sharepoint.com/sites/BCCDCDataAnalyticsServicePHSA/SitePages/Colours-for-Charts-and-Graphs.aspx).
 
 ## File format and size
 

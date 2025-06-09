@@ -12,6 +12,7 @@ book:
     - part: "Data wrangling"
       chapters:
         - importing_data.qmd
+        - summarizing_data.qmd
         - working_with_databases.qmd
         - pulling_data_from_online_sources.qmd
         - data_manipulation.qmd
@@ -21,7 +22,7 @@ book:
       chapters:
         - vector_spatial_data.qmd
         - raster_spatial_data.qmd
-    - part: "Data visualization"
+    - part: data_visualization.qmd
       chapters:
         - plots.qmd
         - tables.qmd
@@ -57,6 +58,7 @@ bibliography: references.bib
 format:
   html:
     theme: cosmo
+    css: style.css
 
 editor: visual
 

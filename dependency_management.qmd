@@ -177,6 +177,6 @@ Useful resources:
 -   [Video: Using renv to track the version of your packages in R](https://www.youtube.com/watch?v=yc7ZB4F_dc0)
 -   [Video: renv: Project Environments for R](https://www.rstudio.com/resources/rstudioconf-2020/renv-project-environments-for-r/)
 
-## RStudio Package Manager
+## Posit Package Manager
 
-When we have Posit Team, we will be able to use Posit Package Manager to control and distribute packages throughout our organization. This will be an addition to using `renv` to manage packages for projects. More details to be added.
+As part of Posit Team, we have Posit Package Manager to control and distribute packages throughout our organization. This will be an addition to using `renv` to manage packages for projects. More details to be added.

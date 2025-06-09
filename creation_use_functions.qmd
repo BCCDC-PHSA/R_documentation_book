@@ -46,11 +46,11 @@
 
 -   If you want to easily share your code with others...
 
--   If you want to be able to more easily test your code for quality assurance purposes... 
+-   If you want to be able to more easily test your code for quality assurance purposes...
 
 -   Hadley Wickham says in [R for Data Science](https://r4ds.hadley.nz/functions.html): "A good rule of thumb is to consider writing a function whenever you’ve copied and pasted a block of code more than twice (i.e. you now have three copies of the same code)."
 
-## Benefits of writing custom functions 
+## Benefits of writing custom functions
 
 From [R for Data Science](https://r4ds.hadley.nz/functions.html):
 
@@ -68,13 +68,13 @@ From [R for Data Science](https://r4ds.hadley.nz/functions.html):
 
 2.  Identify the desired outputs (and how they will be used).
 
-3.  Develop a ‘word’ prototype of the function; this means write out the steps in words. Or you could write out the steps in [pseudocode](https://en.wikipedia.org/wiki/Pseudocode). At this stage, don’t worry about R coding . . . we are concerned with the logical flow of steps. A box diagram or flow chart could be helpful here too. 
+3.  Develop a ‘word’ prototype of the function; this means write out the steps in words. Or you could write out the steps in [pseudocode](https://en.wikipedia.org/wiki/Pseudocode). At this stage, don’t worry about R coding . . . we are concerned with the logical flow of steps. A box diagram or flow chart could be helpful here too.
 
 4.  Add R code to accomplish what you set out in words in the previous step.
 
 5.  Debug the function.
 
-Although we can write out the steps for writing a function as a linear process, it is not necessarily or always a linear process in practice. 
+Although we can write out the steps for writing a function as a linear process, it is not necessarily or always a linear process in practice.
 
 ## Common types of functions ([source](https://r4ds.hadley.nz/functions.html))
 
@@ -170,3 +170,5 @@ Scope is an important and really complicated topic for functions - the short ver
 -   [Using Function in R Tutorial](https://www.datacamp.com/tutorial/functions-in-r-a-tutorial)
 
 -   [Introduction to R Functions and their arguments](https://hbctraining.github.io/Intro-to-R/lessons/03_introR-functions-and-arguments.html)
+
+-   [Error handling in R](https://connect-posit.bccdc.ca/rpug_2023-10-18_error_handling/)

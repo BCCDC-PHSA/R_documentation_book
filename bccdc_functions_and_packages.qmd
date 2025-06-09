@@ -2,6 +2,8 @@
 
 ## Color codes
 
+There is an in-house function to make it easier to apply the BCCDC standard colours to a chart. A link to the function and instructions can be found [here](https://healthbc.sharepoint.com/sites/BCCDCDataAnalyticsServicePHSA/SitePages/Colours-for-Charts-and-Graphs.aspx).
+
 ## dasmisc
 
 ## PHIDO
@@ -100,6 +102,7 @@ summary(subdata1$count)
 ##### One way
 
 ```{r}
+#| message: false
 
 phido1 <- mainPHIDO(x = subdata1$Date,
                     y = subdata1$count)
