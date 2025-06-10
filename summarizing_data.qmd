@@ -2,6 +2,16 @@
 
 The first thing you should do with data after importing it is to summarize it and visualize it so you know what you are working with.
 
+## Data validation
+
+`pointblank` is an R package to methodically validate your data and carry out data quality reporting.
+
+### Resources
+
+-   <https://rstudio.github.io/pointblank/index.html>
+
+-   [Data validation with pointblank](https://connect-posit.bccdc.ca/rpug_2024-09-19_data_validation_with_pointblank/) (presentation to BCCDC RPUG on 2024-09-19)
+
 ## Resources
 
 -   [dataxray](https://github.com/agstn/dataxray) (an interactive table interface for data summaries)

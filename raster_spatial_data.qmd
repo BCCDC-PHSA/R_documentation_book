@@ -1,1 +1,5 @@
 # Working with raster data
+
+## Resources
+
+-   [Spatial data and spatial R packages](https://connect-posit.bccdc.ca/rpug_2024-03-07_spatial_data_packages/) (presentation to BCCDC RPUG on 2024-03-07)

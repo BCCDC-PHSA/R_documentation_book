@@ -171,4 +171,6 @@ Scope is an important and really complicated topic for functions - the short ver
 
 -   [Introduction to R Functions and their arguments](https://hbctraining.github.io/Intro-to-R/lessons/03_introR-functions-and-arguments.html)
 
--   [Error handling in R](https://connect-posit.bccdc.ca/rpug_2023-10-18_error_handling/)
+-   [Error handling in R](https://connect-posit.bccdc.ca/rpug_2023-10-18_error_handling/) (presentation to the BCCDC RPUG on 2023-10-18)
+
+-   [Strategies & best practices for writing custom functions](https://connect-posit.bccdc.ca/rpug_2025-04-03_writing_functions/) (presentation to the BCCDC RPUG on 2025-04-03)
