@@ -5,3 +5,7 @@
 ### Resources
 
 -   Video: [How to purrr](https://youtu.be/nd-Y8b22YaQ)
+
+## Resources
+
+-   [Useful tools for pipelines](https://connect-posit.bccdc.ca/rpug_2025-03-06_pipeline_tools/) (presentation to the BCCDC RPUG on 2025-03-26)
