@@ -4,7 +4,7 @@
 
 We are using Git to facilitate collaboration on this book. To use [Git](https://git-scm.com/downloads), it will need to be installed on your computer. Git is already installed on the BCCDC Analytics Platform and Posit Workbench.
 
-The repository is [on GitHub](https://github.com/BCCDC-PHSA/R_documentation_book) under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). In order to access [the repository](https://github.com/BCCDC-PHSA/R_documentation_book), you will need to be a member of the RPUG Team under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). If you wish to be added as a member of the RPUG Team, please email any of the RPUG chairs.
+The repository is [on GitHub](https://github.com/BCCDC-PHSA/R_documentation_book) under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). Please submit a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) to contribute content to the book. If you have any questions about how to contribute to the book, please email [the RPUG chairs](mailto:_BCCDC_RPUG_chairs@bccdc.ca).
 
 If you are new to using Git, check out the chapter on [Version Control with Git](#version-control-git).
 
@@ -34,4 +34,4 @@ If you are new to `renv`, check out the chapter on [Dependency Management](#depe
     -   If an explanation is not clear to you, or some steps are missing, please make changes to improve the documentation.
     -   If something is incorrect, please make the correction.
     -   If you are working on content that will take time to complete, you can let others know by putting your name in brackets next to a sub-topic heading. This is a signal that others should hold off on adding content to that section until you have pushed your changes to the repository and removed your name from the sub-topic heading. This will hopefully prevent merge conflicts and duplication of effort.
-    -   If you want to contribute, but you want some guidance, review, or other help at any point, reach out to the BCCDC R and Python Users Group (RPUG) chat on Teams or contact one of the RPUG chairs.
+    -   If you want to contribute, but you want some guidance, review, or other help at any point, reach out to the BCCDC R and Python Users Group (RPUG) chat on Teams or contact [the RPUG chairs](mailto:_BCCDC_RPUG_chairs@bccdc.ca).
