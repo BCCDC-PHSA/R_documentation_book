@@ -2,6 +2,8 @@
 
 ![](images/troubleshooting_tips/debugging.jpg)
 
+[Artwork by \@allison_horst](https://twitter.com/allison_horst)
+
 ## Dealing with errors
 
 -   The RStudio IDE helps you find syntax errors. For information on relevant settings within RStudio, see the [best practices chapter](#best-practices).
@@ -118,9 +120,9 @@
 
 -   Before using GenAI tools at work, be sure to read and understand [PHSA's interim GenAI direction and guidance document](https://pod.phsa.ca/workplace-resources/computers/artificial-intelligence/Documents/PHSAGenAIGuidance.pdf) and the page on [Artificial Intelligence in Research](http://www.phsa.ca/researcher/resources/artificial-intelligence).
 
--   Never input sensitive information into a GenAI tool. 
+-   Never input sensitive information into a GenAI tool.
 
--   It can be useful to ask an AI coding questions that do not include any PHSA/BCCDC information or data. However, you should always manually check the logic of the code, manually review the code to optimize any inefficiencies, and refer to other documentation for the most up-to-date information on packages and tools. 
+-   It can be useful to ask an AI coding questions that do not include any PHSA/BCCDC information or data. However, you should always manually check the logic of the code, manually review the code to optimize any inefficiencies, and refer to other documentation for the most up-to-date information on packages and tools.
 
 ## Functions that are useful when troubleshooting
 

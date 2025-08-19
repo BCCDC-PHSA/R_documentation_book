@@ -29,6 +29,8 @@
 
 ![](images/working_with_databases/commercial_databases.png)
 
+[Image source](https://solutions.posit.co/connections/db/getting-started/?_gl=1*1hpumu9*_up*MQ..*_ga*MTQ2MTMxOTk2NS4xNzU1NjM3NzE3*_ga_X64JZVV9NC*czE3NTU2Mzc3MTckbzEkZzAkdDE3NTU2Mzc3MTckajYwJGwwJGgw#connect-to-a-database)
+
 ## Database packages
 
 ### `DBI` package

@@ -30,6 +30,8 @@ With a version control system, you can:
 
 ![](images/version_control_git/distributedVCS.png)
 
+[Image source](https://git-scm.com/book/ms/v2/Getting-Started-About-Version-Control)
+
 -   The server computer at the top of the image above can take different forms:
 
     -   It can be 'in the cloud'. An example of this is GitHub.
