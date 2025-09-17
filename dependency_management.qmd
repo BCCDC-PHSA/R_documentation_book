@@ -1,4 +1,4 @@
-# Dependency management {#dependency-management}
+# Dependency management {#sec-dependency_management}
 
 R and R packages are always changing, and it's generally a good idea to stay up to date. However, sometimes this makes it challenging to maintain integrity and reproducibility of code and workflows, and to collaborate with others. Dependency management tools help with those challenges.
 
@@ -53,9 +53,9 @@ Optional usage steps:
 -   Relatively easy to use.
 -   Automatically scans code and installs the packages needed.
 -   Installed packages reside in an `renv` folder within the project folder.
--   The lockfile can be shared with collaborators (i.e. through git or other means) who can restore the library in their own local version of the project folder.
+-   The lockfile can be shared with collaborators (i.e. through Git or other means) who can restore the library in their own local version of the project folder.
 -   Installed packages are always appropriate for the computer configuration running them (e.g., 64-bit Windows, Linux).
--   Packages can be installed into the project `renv` library from any source (i.e. github, internal packages).
+-   Packages can be installed into the project `renv` library from any source (i.e. GitHub, internal packages).
 -   No dependency on MRAN.
 -   `renv` doesn't re-install the same version of a package if already installed for another project to save on disk space.
 -   Integrates nicely with RStudio, but can also be used outside of RStudio.
@@ -63,7 +63,7 @@ Optional usage steps:
 ### Challenges
 
 -   It is more difficult and sometimes impossible to initialize a new `renv` library with an older version of R, or to restore an `renv` library that was initialized with an older version of R. Package installation may fail if a package was originally installed through a CRAN-available binary, but that binary is no longer available. `renv` will attempt to install the package from sources in this situation, but attempts to install from source can (and often do) fail due to missing system prerequisites for compilation of a package.
--   May require a change in work practices. If collaborators have different computer set-ups, they should work out of their own versions of the project folder instead of multiple users running code from the same folder.
+-   May require a change in work practices. If collaborators have different computer set-ups, they should work out of their own versions of the project folder instead of multiple users running code from the same folder on the network drive.
 -   Sometimes there are folder permissions issues or errors installing packages when using `renv`. These have usually been solvable with various workarounds (see the troubleshooting section below).
 
 ### Troubleshooting tips
@@ -108,15 +108,24 @@ renv::install(exclude = "package_to_exclude")
 
 **How to use `renv` when running your script outside of RStudio**
 
-Include the following at the beginning of your script:
+Install the `conflicted` package in your project and include the following at the beginning of your script:
 
 ```{r}
 #| eval: false
 
 # Set the working directory for your project
-setwd(file.path("path", "to", "your", "project", "folder"))
+project_folder_path <- file.path("path", "to", "your", "project", "folder")
+
+# load renv package from your project renv library folder
+library(renv, lib.loc = file.path(project_folder_path, "renv", "library",
+                                  "finish", "the", "path"))
+
+setwd(project_folder_path)
 # Activate renv (this is done automatically when you open your project in RStudio)
 renv::load()
+
+# Because renv is loaded first, renv::load masks base::load, so change this behaviour
+conflicted::conflict_prefer("load", "base")
 ```
 
 **How to update `renv` packages for a new R version**
@@ -179,4 +188,4 @@ Useful resources:
 
 ## Posit Package Manager
 
-As part of Posit Team, we have Posit Package Manager to control and distribute packages throughout our organization. This will be an addition to using `renv` to manage packages for projects. More details to be added.
+As part of Posit Team, we have Posit Package Manager to control and distribute packages throughout our organization. This is in addition to using `renv` to manage packages for projects. See the [BCCDC Posit Page](https://healthbc.sharepoint.com/sites/BCCDCDataAnalyticsServicePHSA/SitePages/BCCDC-Posit.aspx) for more details.

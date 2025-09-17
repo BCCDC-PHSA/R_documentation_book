@@ -1,6 +1,6 @@
-# Working in the R/RStudio environments
+# Working in the R/RStudio environments {#sec-r_rstudio_environment}
 
--   It is highly recommended to use the [RStudio Integrated Development Environment (IDE)](https://posit.co/products/open-source/rstudio/) when working in the R statistical programming language. It includes:
+-   We highly recommended using an Integrated Development Environment (IDE) designed for use with the R statistical programming language such as [RStudio](https://posit.co/products/open-source/rstudio/) or [Positron](https://positron.posit.co/). Such IDEs include:
 
     -   a console
 
@@ -12,7 +12,7 @@
 
     -   and more
 
--   RStudio is installed on the [BCCDC Analytics Platform](https://healthbc.sharepoint.com/sites/BCCDCDataAnalyticsServicePHSA/SitePages/R--Infrastructure.aspx).
+-   RStudio is available on the [BCCDC Analytics Platform](https://healthbc.sharepoint.com/sites/BCCDCDataAnalyticsServicePHSA/SitePages/R--Infrastructure.aspx) and [Posit Workbench](https://healthbc.sharepoint.com/sites/BCCDCDataAnalyticsServicePHSA/SitePages/BCCDC-Posit.aspx).
 
 ## RStudio settings
 
@@ -43,7 +43,7 @@ There are a couple of reasons to change RStudio's default settings:
 ### Resources
 
 -   [Customizing the RStudio IDE](https://support.posit.co/hc/en-us/articles/200549016-Customizing-the-RStudio-IDE)
--   [Code Diagnostics in the RStudio IDE](https://support.posit.co/hc/en-us/articles/205753617-Code-Diagnostics)
+-   [Code Diagnostics](https://docs.posit.co/ide/user/ide/guide/code/diagnostics.html)
 
 ### Troubleshooting tips
 
@@ -58,12 +58,21 @@ There are a couple of reasons to change RStudio's default settings:
 
 ## Environment variables {#environment-variables}
 
-An [environment variable](https://en.wikipedia.org/wiki/Environment_variable) is a dynamic-named value that can affect the way running processes will behave on a computer. R has [a number](https://stat.ethz.ch/R-manual/R-devel/library/base/html/EnvVar.html) of environment variables that can affect an R session.
+An [environment variable](https://en.wikipedia.org/wiki/Environment_variable) is a dynamic-named value that can affect the way running processes will behave on a computer. R has [a number](https://stat.ethz.ch/R-manual/R-devel/library/base/html/EnvVar.html) of environment variables that can affect an R session. Many of the R environment variables have default values and often the default values are fine. However, sometimes the default values don't work in certain circumstances, and sometimes environment variables without a default value need to be set to achieve a desired result.
 
-There are two environment variables that must be set when working within BCCDC. These environment variables are already set on the Central Analytics Platform, so must only be set by individuals who are using R installed directly on their computer:
+There are two environment variables that must be changed from their default values when working within BCCDC. These environment variables are already set on the Central Analytics Platform, so must only be set by individuals who are using R installed directly on their computer:
 
-1.  R_USER (The user's 'home' directory or default working directory)
-2.  R_LIBS_USER (Path to the user's package library, or the folder in which packages the user chooses to download and install normally get installed)
+1.  R_USER
+
+    -   Specifies the path to the user's 'home' directory or default working directory.
+
+    -   The default value puts this folder in a user-specific folder on the computer's C: drive (on Windows). This is fine if you only ever use R on one computer, but for BCCDC staff, we recommend changing this to a folder that can be access from any BCCDC computer as described below.
+
+2.  R_LIBS_USER
+
+    -   Specifies the path to the user's package library, or the folder in which packages get installed that the user chooses to download and install.
+
+    -   The default value puts this folder in the computer's C: drive (on Windows). On BCCDC computers, this will result in errors when the user tries to install packages. Changing the default value for this environment variable as described below will prevent these errors from occurring.
 
 Here are the steps for setting these environment variables:
 
@@ -93,7 +102,8 @@ Here are the steps for setting these environment variables:
 
     1.  You can create or edit a user-level .Renviron file either manually using a text editor, or using the `usethis` package by typing the following into the console in RStudio:
 
-        ```{r, eval=FALSE}
+        ```{r}
+        #| eval: false
         usethis::edit_r_environ(scope = "user")
         ```
 
@@ -105,6 +115,18 @@ Here are the steps for setting these environment variables:
 
 The benefit of setting the R_LIBS_USER environment variable in a .Renviron file saved in U:/R is now this variable will override any existing values of R_LIBS_USER on any BCCDC computer, as long as the R_USER variable is set to U:/R. The %v part of the path ensures an R version-specific library folder is created and/or used automatically when you start a new R session. Setting this R version-specific path for R_LIBS_USER is a prerequisite for using [the `renv` package for package management](#renv).
 
+### User level versus project level environment variables
+
+-   A user level .Renviron file is located in the user's 'home' directory or default working directory.
+
+-   A project level .Renviron file is located in a project's working directory.
+
+-   Caution! If there is a project level .Renviron file, the user level file will not be sourced.
+
+### Other uses for environment variables
+
+A user level .Renviron file can also be useful for defining sensitive information such as API keys (e.g. GitHub, Posit Connect). If you do this, ensure that your user's 'home' directory or default working directory is set to a folder that only you can access, and do not share the contents of your user-level .Renviron file with anyone.
+
 ### Resources
 
 -   [.libPaths documentation](https://stat.ethz.ch/R-manual/R-devel/library/base/html/libPaths.html)
@@ -115,4 +137,4 @@ The benefit of setting the R_LIBS_USER environment variable in a .Renviron file 
 
 -   [Initialization at Start of an R Session](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html)
 
--   [Managing R with .Rprofile, .Renviron, Rprofile.site, Renviron.site, rsession.conf, and repos.conf](https://support.posit.co/hc/en-us/articles/360047157094-Managing-R-with-Rprofile-Renviron-Rprofile-site-Renviron-site-rsession-conf-and-repos-conf)
+-   [Managing R](https://docs.posit.co/ide/user/ide/guide/environments/r/managing-r.html "https://docs.posit.co/ide/user/ide/guide/environments/r/managing-r.html")

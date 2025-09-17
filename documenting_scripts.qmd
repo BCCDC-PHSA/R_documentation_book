@@ -1,15 +1,15 @@
-# Documenting scripts {#documenting-scripts}
+# Documenting scripts {#sec-documenting_scripts}
 
 ## Script Headers
 
-Every script file should start with a header that contains at least a brief description of the purpose of the script.
+Every script file should start with a header that contains at the very least a brief description of the purpose of the script.
 
 Additional information for the header might include:
 
--   The name of the master/main/other script that calls this script to orient people to where this script fits into a project/workflow
+-   The name of the main/master/other script that calls this script to orient people to where this script fits into a project/workflow
 -   Any data required by the script
--   The `R version` so other people know the environment in which the script was developed. If `renv` is used, then this info is contained in the `lock.file`.
--   The name and email address of the person most responsible for the script/project
+-   The `R version` so other people know the environment in which the script was developed. If `renv` is used, then this information is contained in the `renv.lock` file.
+-   The name and email address of the person most responsible for the script/project.
 
 Optional information for the header includes:
 
@@ -26,15 +26,21 @@ Optional information for the header includes:
 ### Example script header
 
 ```{r, eval=FALSE}
-###############################################################################
+############################################################################# #
 # Purpose: This script performs a regression analysis on the cleaned dataset
 # Script called from: scripts/main.R
 # Data used:
 #   analysis_dataset1
 #   baseline_data
 # Person most responsible: Some Body (some.body@bccdc.ca)
-###############################################################################
+############################################################################# #
 ```
+
+## Code sections
+
+Consider using [Code Sections](https://docs.posit.co/ide/user/ide/guide/code/code-sections.html) to break up your script. This allows for easy navigation within your script and allows you to collapse or expand sections.
+
+Use `Ctrl+Shift+R` to **Insert Section**.
 
 ## Inline-comments
 
@@ -64,6 +70,8 @@ Adding documentation with your functions is a gift to your future self and colla
 -   The return value (briefly describe the output of the function: what sort of object it is, and its dimensions if applicable)
 
 Feel free to use the `roxygen2` formatting package for documenting functions, even if your function is not part of an R package. The roxygen comment formatting provides a structure for function documentation, and if your function is included in an R package later on, you will have less work to do then. If you don't want to use roxygen formatting, then documenting your functions using regular comments is also good.
+
+If you use `roxygen2` syntax at the beginning of your function, and you load the [`docstring` package](https://cran.r-project.org/web/packages/docstring/vignettes/docstring_intro.html), your function documentation will display like any other R help file when you call `?function_name` or `help(function_name)`.
 
 ### Example function documentation
 
@@ -106,15 +114,17 @@ add <- function(x, y) {
 
 -   [Roxygen Quick Reference](https://stuff.mit.edu/afs/athena/software/r/current/RStudio/resources/roxygen_help.html)
 
+-   [docstring package](https://cran.r-project.org/web/packages/docstring/vignettes/docstring_intro.html)
+
 ## Git repository history
 
-A good Git log or history can be really useful as a place to document project development and maintenance. The commit messages in a good Git history concisely record the context for various changes made over the course of a project. For more information on Git and how to craft good commit messages, see the [version control with Git chapter](#version-control-git).
+A good Git log or history can be really useful as a place to document project development and maintenance. The commit messages in a good Git history concisely record the context for various changes made over the course of a project. For more information on Git and how to craft good commit messages, see @sec-version_control_git.
 
 ## Manuals
 
 -   A short manual (even one page) is a very good idea for any code that you know will leave your hands. This includes code that you won't look at for more than 3 months but will need to reuse.
 
--   Consider using an R markdown or Quarto document to generate the manual.
+-   Consider using R markdown or Quarto to generate the manual. This makes it easy to publish your documentation on Posit Connect.
 
 -   Explain what the code is supposed to do, what data it's supposed to use, who it was for, etc.
 

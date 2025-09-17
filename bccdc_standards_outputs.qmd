@@ -1,4 +1,4 @@
-# BCCDC standards for outputs
+# BCCDC standards for outputs {#sec-bccdc_standards_outputs}
 
 ## Colours
 

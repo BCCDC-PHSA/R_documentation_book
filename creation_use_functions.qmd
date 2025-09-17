@@ -1,4 +1,4 @@
-# Creation and use of functions
+# Creation and use of functions {#sec-creation_use_functions}
 
 ## What is a function?
 

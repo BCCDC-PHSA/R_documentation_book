@@ -1,6 +1,6 @@
-# Organizing project files
+# Organizing project files {#sec-organizing_files}
 
-Organization of program directories can be crucial in making workflows efficient. Any individual asked to pick up a project should be able to locate immediately where any pieces of code, data or programmatically generated results are stored.
+Organization of project directories can be crucial in making workflows efficient. Any individual asked to pick up a project should be able to locate immediately where any pieces of code, data or programmatically generated results are stored.
 
 The standard layout for directories associated with a project *Project_Name* is shown in the box below:
 
@@ -12,7 +12,7 @@ The standard layout for directories associated with a project *Project_Name* is 
     -   load\_*data1*.R
     -   load\_*data2*.R
     -   load\_*data3*.R
-    -   master.R
+    -   main.R
     -   clean\_*analysis_dataset_1*.R
     -   clean\_*analysis_dataset_2*.R
     -   fn\_*action_word1*.R
@@ -21,7 +21,7 @@ The standard layout for directories associated with a project *Project_Name* is 
     -   do\_*analysis_the_second*.R
 -   Data
     -   *data1.csv*
-    -   *data2.xls*
+    -   *data2.xlsx*
     -   *data3.txt*
 -   Outputs
     -   result\_*file_the_first.pdf*
@@ -40,12 +40,12 @@ The standard layout for directories associated with a project *Project_Name* is 
     -   *Final report*
     -   *Etc.*
 
-Text in italics is to be changed according to the specific project. Other text is recommended.
+Text in italics is to be changed according to the specific project. Other text is recommended. Please avoid using your name or initials in project folder names because colleagues may collaborate on the project with you.
 :::
 
 ## RStudio projects
 
--   We recommend you create an RStudio project for your project.
+-   We recommend you create an RStudio project for your project if you are using RStudio. Positron has [workspaces for project-oriented workflows](https://positron.posit.co/migrate-rstudio-rproj.html).
 
 -   Save the RStudio Project file (e.g. *Project_Name.Rproj*) at the top level of the directory so that it is associated with the entire project directory rather than just the scripts directory.
 
@@ -55,7 +55,7 @@ Text in italics is to be changed according to the specific project. Other text i
 
 -   Within the RStudio IDE, you can easily create a local Git repository for your Rstudio project directory as long as Git is installed on the computer you are using.
 
--   Nesting a new RStudio project within an existing RStudio project can be done, but a new git repository cannot be nested within an existing git repository. Keep this in mind when organizing and setting up your project.
+-   Nesting a new RStudio project within an existing RStudio project can be done, but a new Git repository cannot be nested within an existing Git repository. Keep this in mind when organizing and setting up your project.
 
 ### Resources
 
@@ -71,6 +71,28 @@ Text in italics is to be changed according to the specific project. Other text i
 
 -   [RStudio Projects and Working Directories: A beginner's guide](https://martinctc.github.io/blog/rstudio-projects-and-working-directories-a-beginner%27s-guide/)
 
+## Sub-projects
+
+Larger projects often have multiple components/sections or sub-analyses. For example, a surveillance project may have a data pipeline component and a dashboard component. It can be helpful to further organize the project into sub-projects, each with their own Git repository. For example:
+
+::: greybox
+*Project_Name*
+
+-   documents
+-   *project_name*\_pipeline
+    -   *project_name*\_pipeline.Rproj
+    -   scripts
+    -   data
+    -   outputs
+-   *project_name*\_dashboard
+    -   *project_name*\_dashboard.Rproj
+    -   scripts
+    -   data
+    -   outputs
+
+Text in italics is to be changed according to the specific project. Other text is recommended. Please avoid using your name or initials in project folder names because colleagues may collaborate on the project with you.
+:::
+
 ## Scripts (or Code)
 
 Scripts with a name starting with *load* should do just that: load input data file(s) from the project-specific Data directory or from outside data sources like a database. No cleaning up, no joining, no renaming, etc. Just load.
@@ -79,9 +101,9 @@ Scripts with a name starting with *clean* should take data structures created by
 
 Scripts with a name starting with *fn* or *func* should define one or more functions. Typically, functions should *do* something; hence, the name of the function will usually be an action word.
 
-The script named *master* or *main* should consist of:
+The script named *main* or *master* should consist of:
 
--   Helpful header info (see [Documenting scripts](#documenting-scripts))
+-   Helpful header info (see @sec-documenting_scripts)
 
 -   Global variables
 
@@ -117,20 +139,8 @@ The key ideas:
 
 2.  Always use code statements to generate results. For example, don't use menus to "Save to file?" any results, intermediate data sets, or figures that you need to keep.
 
-3.  Always use a unique filename for any result (at least, unique within the project). That makes it easy to search all code looking for the statements that generated the result.
+3.  Always use a unique filename for any result (at least, unique within the project). That makes it easy to search all code looking for the statements that generated the result. Consider programatically adding a date/time stamp to the filenname if appropriate for your project.
 
 4.  Ideally, insert header/footer information into the result to encode the date on which the result was generated and the file which generated it.
 
-5.  Use R Markdown or Quarto documents to produce fully reproducible reports, papers, etc.
-
-## Sub-folders
-
-Larger projects often have multiple sections or sub-analyses, and it can be helpful to further organize the folder types listed above using sub-folders. For example, the scripts, data, and outputs folders could all have the following sub-folders:
-
--   *sub_analysis_1*
-
--   *sub_analysis_2*
-
--   etc.
-
-(substitute more descriptive names as appropriate for your project)
+5.  Use R Markdown or Quarto to produce fully reproducible reports, papers, etc.

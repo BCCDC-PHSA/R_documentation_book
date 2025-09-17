@@ -1,4 +1,4 @@
-# Path specification
+# Path specification {#sec-path_specification}
 
 There are a couple of formats for file paths in Windows:
 
@@ -18,12 +18,6 @@ There are a couple of formats for file paths in Windows:
 
 Network folders can be mapped to a drive letter, but these mappings can be different on each different computer (except for O: and U: which are automatically mapped on BCCDC machines). **When you are specifying paths in your code, use UNC paths, not drive letters.**
 
-Caveat - There are a couple of situations when mapped drive letters may be useful:
-
--   Sometimes there are problems with UNC paths when using RStudio or Quarto in our Windows environment. Sometimes mapping a network drive is a workaround for these issues. Before doing this, check whether you have an out-dated version of RStudio and whether installing an up-to-date version fixes the issue.
-
--   Automatically saving files to folders on SharePoint seems to require mapping the SharePoint folder location to a drive letter.
-
 **If you use a drive letter in your code (other than O: or U:), you must include a comment in your script that documents the full UNC path that is mapped to the drive letter you used.**
 
 We recommend that you use the function `file.path()` and/or the package `here` when specifying paths. For example:
@@ -38,11 +32,11 @@ my_outputs_path <- here("outputs", "specific_outputs_folder")
 
 This has the following benefits:
 
--   Paths are constructed in a platform-independent way (i.e. Windows or Mac or Linux)
+-   Paths are constructed in a platform-independent way (i.e. Windows or Mac or Linux). This is especially important now that we have [Posit servers](https://healthbc.sharepoint.com/sites/BCCDCDataAnalyticsServicePHSA/SitePages/BCCDC-Posit.aspx), which are Linux servers.
 
 -   Our very long network file paths tend to run off the page/screen when specified all in one line. These functions make it easy to add line breaks in your script so the full path can be seen at once.
 
-**Pro Tip: If you like to copy and paste file paths from File Explorer into your code, or if you like to use tab-completion to enter file paths, use Find and Replace to replace slashes with "," easily and quickly.**
+**Pro Tip: If you like to copy and paste file paths from File Explorer into your code, or if you like to use tab-completion to enter file paths, use Find and Replace to replace slashes with ", " easily and quickly.**
 
 ## Resources
 
