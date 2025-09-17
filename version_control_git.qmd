@@ -1,4 +1,4 @@
-# Version control with Git {#version-control-git}
+# Version control with Git {#sec-version_control_git}
 
 ## What is version control?
 

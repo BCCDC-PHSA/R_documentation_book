@@ -1,4 +1,4 @@
-# Quarto and RMarkdown
+# Quarto and RMarkdown {#sec-quarto}
 
 ## R Markdown
 

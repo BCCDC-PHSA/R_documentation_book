@@ -6,13 +6,13 @@ We are using Git to facilitate collaboration on this book. To use [Git](https://
 
 The repository is [on GitHub](https://github.com/BCCDC-PHSA/R_documentation_book) under the [BCCDC-PHSA GitHub organization](https://github.com/BCCDC-PHSA). Please submit a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) to contribute content to the book. If you have any questions about how to contribute to the book, please email [the RPUG chairs](mailto:_BCCDC_RPUG_chairs@bccdc.ca).
 
-If you are new to using Git, check out the chapter on [Version Control with Git](#version-control-git).
+If you are new to using Git, check out @sec-version_control_git on Version Control with Git.
 
 ## Package management
 
 This project is using `renv` for package management, initialized using R version 4.4.2.
 
-If you are new to `renv`, check out the chapter on [Dependency Management](#dependency-management).
+If you are new to `renv`, check out @sec-dependency_management on Dependency Management.
 
 ## Book and chapter structure
 

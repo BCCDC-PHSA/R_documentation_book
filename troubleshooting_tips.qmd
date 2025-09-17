@@ -6,7 +6,7 @@
 
 ## Dealing with errors
 
--   The RStudio IDE helps you find syntax errors. For information on relevant settings within RStudio, see the [best practices chapter](#best-practices).
+-   The RStudio IDE helps you find syntax errors. For information on relevant settings within RStudio, see the [section on best practices](best_practices.qmd).
 
 -   Carefully read the error message
 
@@ -16,9 +16,9 @@
 
 -   Read the documentation of functions you are using (PRO-TIP: to launch function documentation, put your cursor in a function name within a script and press F1, or start typing a function name in the console and press F1. Or type `help(function_name)` or `?function_name` in the console.)
 
--   Check for package conflicts (e.g. `terra::extract()` versus `tidyr::extract()`)
+-   Check for package conflicts (e.g. `terra::extract()` versus `tidyr::extract()`). Consider using the [`conflicted` package](https://conflicted.r-lib.org/).
 
--   Google the error message
+-   Google/search the error message
 
     -   Remove anything that is specific to your situation from the error message
 
@@ -90,7 +90,7 @@
 
 -   Document your steps and the solution
 
--   Follow [best practices for coding and organizing your project](https://your.healthbc.org/sites/R_Users/BCCDC%20R%20Documentation/best-practices.aspx)
+-   Follow [best practices for coding and organizing your project](best_practices.qmd)
 
 -   Learn about automated testing or unit testing using [the `testthat` package](https://testthat.r-lib.org/)
 
@@ -120,9 +120,9 @@
 
 -   Before using GenAI tools at work, be sure to read and understand [PHSA's interim GenAI direction and guidance document](https://pod.phsa.ca/workplace-resources/computers/artificial-intelligence/Documents/PHSAGenAIGuidance.pdf) and the page on [Artificial Intelligence in Research](http://www.phsa.ca/researcher/resources/artificial-intelligence).
 
--   Never input sensitive information into a GenAI tool.
+-   Never input sensitive information or data into a GenAI tool.
 
--   It can be useful to ask an AI coding questions that do not include any PHSA/BCCDC information or data. However, you should always manually check the logic of the code, manually review the code to optimize any inefficiencies, and refer to other documentation for the most up-to-date information on packages and tools.
+-   It can be very useful to ask an AI coding questions that do not include any PHSA/BCCDC information or data. However, you should always manually check the logic of the code, manually review the code to optimize any inefficiencies, and refer to other documentation for the most up-to-date information on packages and tools.
 
 ## Functions that are useful when troubleshooting
 
