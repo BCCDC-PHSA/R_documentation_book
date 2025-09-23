@@ -82,7 +82,7 @@ Here are the steps for setting these environment variables:
 
     2.  In Windows, click 'Start' and go to 'Settings'.
 
-    3.  In the 'Find a setting' search bar, enter and select 'Edit environment variables for your account'.
+    3.  In the 'Find a setting' search bar, enter and select 'Edit environment variables for your account'. (Do not select 'Edit the system environment variables')
 
     4.  Under 'User variables for User Name', click on the 'New...' button.
 
