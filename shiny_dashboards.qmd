@@ -6,4 +6,4 @@
 
 -   [htmlwidgets for R gallery](https://gallery.htmlwidgets.org/)
 
--   [Shiny UI packages](https://connect-posit.bccdc.ca/rpug_2024-04-04_shiny_UI_packages/) (presentation to BCCDC RPUG on 2024-04-04)
+-   [Shiny UI packages](https://posit-connect.bccdc.ca/rpug_2024-04-04_shiny_UI_packages/) (presentation to BCCDC RPUG on 2024-04-04)

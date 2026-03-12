@@ -10,7 +10,7 @@ The first thing you should do with data after importing it is to summarize it an
 
 -   <https://rstudio.github.io/pointblank/index.html>
 
--   [Data validation with pointblank](https://connect-posit.bccdc.ca/rpug_2024-09-19_data_validation_with_pointblank/) (presentation to BCCDC RPUG on 2024-09-19)
+-   [Data validation with pointblank](https://posit-connect.bccdc.ca/rpug_2024-09-19_data_validation_with_pointblank/) (presentation to BCCDC RPUG on 2024-09-19)
 
 ## Resources
 

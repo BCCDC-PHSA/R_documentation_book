@@ -8,4 +8,4 @@
 
 ## Resources
 
--   [Useful tools for pipelines](https://connect-posit.bccdc.ca/rpug_2025-03-06_pipeline_tools/) (presentation to the BCCDC RPUG on 2025-03-26)
+-   [Useful tools for pipelines](https://posit-connect.bccdc.ca/rpug_2025-03-06_pipeline_tools/) (presentation to the BCCDC RPUG on 2025-03-26)

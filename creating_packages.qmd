@@ -10,7 +10,7 @@
 
 ### Sharing internal R packages on the network drive
 
-https://support.posit.co/hc/en-us/articles/115000239587-Sharing-Internal-R-Packages
+<https://support.posit.co/hc/en-us/articles/115000239587-Sharing-Internal-R-Packages>
 
 ### GitLab
 

@@ -30,4 +30,4 @@ The [PHIDO SharePoint page](https://healthbc.sharepoint.com/:u:/r/sites/BCCDCDat
 
 ### Examples of using the PHIDO R package
 
-See [Examples of using the PHIDO R package](https://connect-posit.bccdc.ca/rpug_phido_r_package_examples/) for some example code and considerations for using PHIDO. 
+See [Examples of using the PHIDO R package](https://posit-connect.bccdc.ca/rpug_phido_r_package_examples/) for some example code and considerations for using PHIDO.

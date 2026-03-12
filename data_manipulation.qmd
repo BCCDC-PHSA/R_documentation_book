@@ -18,8 +18,8 @@ The `tidyr::pivot_longer()` and `tidyr::pivot_wider()` functions are extremely u
 
 -   <https://quantifyinghealth.com/using-pivot_longer-with-names_sep-and-names_pattern-in-r/>
 
--   [Presentation to BCCDC RPUG on 2023-06-01](https://connect-posit.bccdc.ca/rpug_2023-06-01_sprintf_glue_tidyr_pivoting/r_users_group_june2023.html#/tidy-data)
+-   [Presentation to BCCDC RPUG on 2023-06-01](https://posit-connect.bccdc.ca/rpug_2023-06-01_sprintf_glue_tidyr_pivoting/r_users_group_june2023.html#/tidy-data)
 
 ## Vector functions
 
-`case_when()` is a general vectorised if-else, and `case_match()` is a general vectorised `switch()`. See this [presentation to the BCCDC RPUG on 2023-03-23](https://connect-posit.bccdc.ca/rpug_2023-03-23_case_when_case_match/).
+`case_when()` is a general vectorised if-else, and `case_match()` is a general vectorised `switch()`. See this [presentation to the BCCDC RPUG on 2023-03-23](https://posit-connect.bccdc.ca/rpug_2023-03-23_case_when_case_match/).

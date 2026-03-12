@@ -6,7 +6,7 @@
 
 ### Resources
 
--   [Handling Big Data with Arrow](https://connect-posit.bccdc.ca/rpug_2023-07-27_handling_big_data_with_arrow/) (presentation to the BCCDC RPUG on 2023-07-27)
+-   [Handling Big Data with Arrow](https://posit-connect.bccdc.ca/rpug_2023-07-27_handling_big_data_with_arrow/) (presentation to the BCCDC RPUG on 2023-07-27)
 
 ## Speed optimization
 
