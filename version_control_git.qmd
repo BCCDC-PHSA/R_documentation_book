@@ -83,6 +83,8 @@ With a version control system, you can:
 7.  You pull changes again from the server repository and deal with merge conflicts (if any).
 8.  You push your changes to the server repository.
 
+See also: [Basic Git Workflow](https://uidaholib.github.io/get-git/3workflow.html)
+
 ## Tips for commits
 
 -   Keep your commits '[atomic](https://www.freshconsulting.com/insights/blog/atomic-commits/)' or 'digestible': each one should only do one thing.
@@ -177,6 +179,10 @@ After you have initialized a new .git repository for your project (with or witho
 
 ## Remote repository options
 
+### Remote repository on the internal GitLab server
+
+Documentation for BCCDC's internal GitLab server is [here](https://healthbc-my.sharepoint.com/:w:/g/personal/kathleen_mclean_bccdc_ca/EZ04hCW-tX1KjcWe0oCA41EBnB1hEtVWeLw5prlKj3kQ0Q?e=wsZYYJ).
+
 ### Remote repository on the network drive
 
 -   To initialize a new 'remote repository' on the network drive, follow these steps:
@@ -209,11 +215,41 @@ After you have initialized a new .git repository for your project (with or witho
 
 ### Remote repository in 'the cloud' (i.e. GitHub)
 
-If you use this option, you must ensure you are not committing ANY sensitive data or files to your repository!!!
+Talk to your supervisor if you want to join the [BCCDC GitHub organization](https://github.com/BCCDC-PHSA).
+
+If you use a remote repository in the cloud/outside the PHSA network, you must ensure you are not committing ANY sensitive data or files or information to your repository!!!
+
+## How-to for common Git tasks
+
+### How to rename the master branch to main
+
+`git branch -m master main`
+
+For more information, including how to also change a remote branch name, see: <https://www.git-tower.com/learn/git/faq/git-rename-master-to-main>
+
+To set the default branch name to main for all future local repositories, run the following command in your terminal once: `git config --global init.defaultBranch main`
+
+### How to remove a file/folder from being tracked in the repository
+
+Say you or a colleague committed a file or folder to version tracking in your repository, and now you realize that file should not be tracked. However, you don't want to delete your local copy of the file.
+
+For a single file:
+
+`git rm --cached file_to_remove.txt`
+
+For a single directory:
+
+`git rm --cached -r directory_to_remove`
+
+From: <https://stackoverflow.com/questions/1143796/remove-a-file-from-a-git-repository-without-deleting-it-from-the-local-filesyste>
+
+### How to resolve a detached HEAD state in Git
+
+See: <https://www.cloudbees.com/blog/git-detached-head>
 
 ## Git Resources
 
--   [Git documentation page](https://git-scm.com/doc)
+-   [Official Git documentation page](https://git-scm.com/doc)
 
 -   [RStudio Support on Version Control with Git and SVN](https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN)
 
@@ -241,32 +277,12 @@ If you use this option, you must ensure you are not committing ANY sensitive dat
 
 -   [Learn Git Branching](https://learngitbranching.js.org/): visual and interactive way to learn Git on the web
 
+-   [Basic Git Workflow](https://uidaholib.github.io/get-git/3workflow.html)
+
+-   [Undo a Git Merge](https://www.warp.dev/terminus/git-undo-merge)
+
+-   [Undoing Commits & Changes](https://www.atlassian.com/git/tutorials/undoing-changes)
+
 ## GitLab
 
-Documentation for BCCDC's internal GitLab server is [here](https://healthbc-my.sharepoint.com/:w:/g/personal/kathleen_mclean_bccdc_ca/EZ04hCW-tX1KjcWe0oCA41EBnB1hEtVWeLw5prlKj3kQ0Q?e=wsZYYJ).
-
-### External training resources
-
-#### Free resources
-
--   [GitLab Learn courses](https://about.gitlab.com/learn/)
-
--   [Learn GitLab in 3 Hours \| GitLab Complete Tutorial for Beginners](https://youtu.be/8aV5AxJrHDg?si=pKCMMJ2OJDEKVA5J)
-
--   [W3schools Git and GitLab Tutorial](https://www.w3schools.com/git/default.asp?remote=gitlab)
-
-#### Paid courses
-
--   [GitLab Learn courses](https://about.gitlab.com/learn/)
-
-### Resources
-
--   [Reproducible research with R, RStudio and GitLab](https://matthieu-bruneaux.gitlab.io/guide-r-rstudio-git-gitlab/index.html)
-
--   [git with RStudio and GitLab](https://vickysteeves.gitlab.io/repro-papers/git.html)
-
--   [GitLab RStudio guide](https://about.gitlab.com/handbook/business-technology/data-team/platform/rstudio/)
-
--   [Gitlab CI/CD](https://docs.gitlab.com/ee/ci/)
-
--   [How to automate R analysis using CI/CD](https://jozef.io/r106-r-package-gitlab-ci/)
+Documentation for BCCDC's internal GitLab server is [here](https://healthbc-my.sharepoint.com/:w:/g/personal/kathleen_mclean_bccdc_ca/EZ04hCW-tX1KjcWe0oCA41EBnB1hEtVWeLw5prlKj3kQ0Q?e=wsZYYJ), including training resources.
