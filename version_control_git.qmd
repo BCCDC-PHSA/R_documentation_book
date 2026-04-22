@@ -219,7 +219,7 @@ Talk to your supervisor if you want to join the [BCCDC GitHub organization](http
 
 If you use a remote repository in the cloud/outside the PHSA network, you must ensure you are not committing ANY sensitive data or files or information to your repository!!!
 
-## How-to for common Git tasks
+## How-to for common Git tasks/issues
 
 ### How to rename the master branch to main
 
@@ -246,6 +246,18 @@ From: <https://stackoverflow.com/questions/1143796/remove-a-file-from-a-git-repo
 ### How to resolve a detached HEAD state in Git
 
 See: <https://www.cloudbees.com/blog/git-detached-head>
+
+### What to do if the Git pane is missing in RStudio
+
+-   Double check that you have [enabled the version control interface for RStudio projects](https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#getting-started).
+
+-   Double check that you have [set up your project to use version control](https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#using-version-control).
+
+-   Check whether Git disabled the repo because it was created in a directory that is owned by someone else: <https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#git-is-installed-but-the-git-pane-doesnt-appear>
+
+### What to do if the Pull & Push buttons are greyed out in RStudio
+
+See: <https://happygitwithr.com/troubleshooting#pushpull-buttons-greyed-out-in-rstudio>
 
 ## Git Resources
 
