@@ -2,57 +2,57 @@
 
 ## What is version control?
 
--   A system that records changes to a file or set of files over time.
+- A system that records changes to a file or set of files over time.
 
 With a version control system, you can:
 
--   collaborate with your colleagues more easily
+- collaborate with your colleagues more easily
 
--   revert specific files or the entire project to a previous state
+- revert specific files or the entire project to a previous state
 
--   compare changes over time
+- compare changes over time
 
--   see the history of changes (when/what/who/why)
+- see the history of changes (when/what/who/why)
 
--   find it easier to break up and structure the coding process
+- find it easier to break up and structure the coding process
 
--   experiment with code more easily without worrying about breaking everything
+- experiment with code more easily without worrying about breaking everything
 
--   and more...
+- and more...
 
 ## What is Git?
 
--   Git is the open source software that enables the version tracking and distribution.
+- Git is the open source software that enables the version tracking and distribution.
 
--   Version control systems like Git are distributed, meaning that every user essentially has a full backup of the main server repository.
+- Version control systems like Git are distributed, meaning that every user essentially has a full backup of the main server repository.
 
--   There is no single point of failure with Git unless there is only a single copy of the repository.
+- There is no single point of failure with Git unless there is only a single copy of the repository.
 
 ![](images/version_control_git/distributedVCS.png)
 
 [Image source](https://git-scm.com/book/ms/v2/Getting-Started-About-Version-Control)
 
--   The server computer at the top of the image above can take different forms:
+- The server computer at the top of the image above can take different forms:
 
-    -   It can be 'in the cloud'. An example of this is GitHub.
+  - It can be 'in the cloud'. An example of this is GitHub.
 
-    -   It can be on an in-house server. An example of this would be an internal server running GitLab.
+  - It can be on an in-house server. An example of this would be an internal server running GitLab.
 
-    -   It can be a network drive. An example of this would be a bare repository in a folder on our BCCDC network drive.
+  - It can be a network drive. An example of this would be a bare repository in a folder on our BCCDC network drive.
 
--   Computer A and Computer B in the image have both cloned the repository from the server computer. This means that Git on each computer received a full copy of nearly all data that the server has (by default), including every version of every file for the history of the project, and Git is configured to push and pull new changes going forward.
+- Computer A and Computer B in the image have both cloned the repository from the server computer. This means that Git on each computer received a full copy of nearly all data that the server has (by default), including every version of every file for the history of the project, and Git is configured to push and pull new changes going forward.
 
 ## How to interact with Git
 
--   Command-line
+- Command-line
 
--   A GUI (graphical user interface)
+- A GUI (graphical user interface)
 
-    -   RStudio
+  - RStudio
 
-    -   Many GUI clients to choose from:
+  - Many GUI clients to choose from:
 
-        <https://git-scm.com/downloads/guis/>
+    <https://git-scm.com/downloads/guis/>
 
 ## Cloning a repository
 
@@ -87,13 +87,13 @@ See also: [Basic Git Workflow](https://uidaholib.github.io/get-git/3workflow.htm
 
 ## Tips for commits
 
--   Keep your commits '[atomic](https://www.freshconsulting.com/insights/blog/atomic-commits/)' or 'digestible': each one should only do one thing.
+- Keep your commits '[atomic](https://www.freshconsulting.com/insights/blog/atomic-commits/)' or 'digestible': each one should only do one thing.
 
--   Try to avoid coding all day on multiple issues and then submitting one vague commit message at the end of the day.
+- Try to avoid coding all day on multiple issues and then submitting one vague commit message at the end of the day.
 
-    -   If you end up coding a lot without committing, you can use the staging area to split your work into at least one commit per issue, and there are also ways to partially stage files in case some separate changes involved modifying the same files.
+  - If you end up coding a lot without committing, you can use the staging area to split your work into at least one commit per issue, and there are also ways to partially stage files in case some separate changes involved modifying the same files.
 
--   It can be helpful if a team agrees on commit message conventions for style, content, and metadata.
+- It can be helpful if a team agrees on commit message conventions for style, content, and metadata.
 
 ## The seven rules of a great Git commit message
 
@@ -115,15 +115,15 @@ See also: [Basic Git Workflow](https://uidaholib.github.io/get-git/3workflow.htm
 
 ## [Branching](https://happygitwithr.com/git-branches.html)
 
--   Branching means that you take a detour from the main stream of development and do work without changing the main stream.
+- Branching means that you take a detour from the main stream of development and do work without changing the main stream.
 
--   It allows one or many people to work in parallel without overwriting each other's work.
+- It allows one or many people to work in parallel without overwriting each other's work.
 
--   It allows someone working solo to work incrementally on an experimental idea, without jeopardizing the state of the main product.
+- It allows someone working solo to work incrementally on an experimental idea, without jeopardizing the state of the main product.
 
--   Branching in Git is very lightweight, which means creating a branch and switching between branches is nearly instantaneous.
+- Branching in Git is very lightweight, which means creating a branch and switching between branches is nearly instantaneous.
 
--   This means Git encourages workflows which create small branches for exploration or new features, often merging them back together quickly.
+- This means Git encourages workflows which create small branches for exploration or new features, often merging them back together quickly.
 
 ### [Create a new branch](https://happygitwithr.com/git-branches.html#create-a-new-branch)
 
@@ -185,33 +185,33 @@ Documentation for BCCDC's internal GitLab server is [here](https://healthbc-my.s
 
 ### Remote repository on the network drive
 
--   To initialize a new 'remote repository' on the network drive, follow these steps:
+- To initialize a new 'remote repository' on the network drive, follow these steps:
 
-    1.  Open Git Bash or Git CMD.
+  1.  Open Git Bash or Git CMD.
 
-    2.  Navigate to the drive and folder where the 'server repository' will live. For example:
+  2.  Navigate to the drive and folder where the 'server repository' will live. For example:
 
-        ```{r, eval=FALSE}
-        cd O:/folder1/folder2/folder3/folder4/folder5/New_example_repository
-        ```
+      ```{r, eval=FALSE}
+      cd O:/folder1/folder2/folder3/folder4/folder5/New_example_repository
+      ```
 
-    3.  Use this command to create the repository:
+  3.  Use this command to create the repository:
 
-        ```{r, eval=FALSE}
-        git init --bare
-        ```
+      ```{r, eval=FALSE}
+      git init --bare
+      ```
 
-        The 'init' part of the command initializes an empty repository, and the '-\\-bare' part makes the repository 'bare'. This means that this repository will NOT be a working directory. If you look in the folder after you push a repository to this new bare & empty repository, you will not see the code files there. Instead, you will only see the folder structure of the git repository database.
+      The 'init' part of the command initializes an empty repository, and the '-\\-bare' part makes the repository 'bare'. This means that this repository will NOT be a working directory. If you look in the folder after you push a repository to this new bare & empty repository, you will not see the code files there. Instead, you will only see the folder structure of the git repository database.
 
-    4.  To push a local repository to your new empty repository, first navigate to the local repository location using the cd command.
+  4.  To push a local repository to your new empty repository, first navigate to the local repository location using the cd command.
 
-    5.  Run the following commands to 1) add the new empty bare repository created above as the server repository for your local repository, and 2) push the content of your local repository to the server repository.
+  5.  Run the following commands to 1) add the new empty bare repository created above as the server repository for your local repository, and 2) push the content of your local repository to the server repository.
 
-        ```{r, eval=FALSE}
-        git remote add origin O:/folder1/folder2/folder3/folder4/folder5/New_example_repository
+      ```{r, eval=FALSE}
+      git remote add origin O:/folder1/folder2/folder3/folder4/folder5/New_example_repository
 
-        git push origin master
-        ```
+      git push origin master
+      ```
 
 ### Remote repository in 'the cloud' (i.e. GitHub)
 
@@ -249,51 +249,63 @@ See: <https://www.cloudbees.com/blog/git-detached-head>
 
 ### What to do if the Git pane is missing in RStudio
 
--   Double check that you have [enabled the version control interface for RStudio projects](https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#getting-started).
+- Double check that you have [enabled the version control interface for RStudio projects](https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#getting-started).
 
--   Double check that you have [set up your project to use version control](https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#using-version-control).
+- Double check that you have [set up your project to use version control](https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#using-version-control).
 
--   Check whether Git disabled the repo because it was created in a directory that is owned by someone else: <https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#git-is-installed-but-the-git-pane-doesnt-appear>
+- Check whether Git disabled the repo because it was created in a directory that is owned by someone else: <https://docs.posit.co/ide/user/2026.04.0/ide/guide/tools/version-control.html#git-is-installed-but-the-git-pane-doesnt-appear>
 
 ### What to do if the Pull & Push buttons are greyed out in RStudio
 
 See: <https://happygitwithr.com/troubleshooting#pushpull-buttons-greyed-out-in-rstudio>
 
+### How to move the most recent commit(s) to a new branch
+
+Say you've made one or more commits on the main branch and you realize you should have made those commits on a new or different branch. See:
+
+- <https://stackoverflow.com/questions/1628563/move-the-most-recent-commits-to-a-new-branch-with-git>
+
+- <https://graphite.com/guides/how-to-move-a-commit-to-another-branch-in-git>
+
 ## Git Resources
 
--   [Official Git documentation page](https://git-scm.com/doc)
+- [Official Git documentation page](https://git-scm.com/doc)
 
--   [RStudio Support on Version Control with Git and SVN](https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN)
+- [RStudio Support on Version Control with Git and SVN](https://support.rstudio.com/hc/en-us/articles/200532077-Version-Control-with-Git-and-SVN)
 
--   [Efficient R programming section on version control](https://bookdown.org/csgillespie/efficientR/collaboration.html#version-control)
+- [Efficient R programming section on version control](https://bookdown.org/csgillespie/efficientR/collaboration.html#version-control)
 
--   [Happy Git and GitHub for the useR](https://happygitwithr.com/)
+- [Happy Git and GitHub for the useR](https://happygitwithr.com/)
 
--   [How to undo (almost) anything with Git](https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/)
+- [How to undo (almost) anything with Git](https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/)
 
--   [Oh Shit, Git!?!](https://ohshitgit.com/)
+- [Oh Shit, Git!?!](https://ohshitgit.com/)
 
--   [How to Write a Git Commit Message](https://cbea.ms/git-commit/)
+- [How to Write a Git Commit Message](https://cbea.ms/git-commit/)
 
--   [Atomic Commits](https://www.freshconsulting.com/insights/blog/atomic-commits/)
+- [Atomic Commits](https://www.freshconsulting.com/insights/blog/atomic-commits/)
 
--   [Git Definitions and Terminology Cheat Sheet](https://acloudguru.com/blog/engineering/git-terms-explained)
+- [Git Definitions and Terminology Cheat Sheet](https://acloudguru.com/blog/engineering/git-terms-explained)
 
--   [Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts)
+- [Git merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts)
 
--   [Git Magic](http://www-cs-students.stanford.edu/~blynn/gitmagic/pr01.html)
+- [Git Magic](http://www-cs-students.stanford.edu/~blynn/gitmagic/pr01.html)
 
--   [Git Ready](https://gitready.com/)
+- [Git Ready](https://gitready.com/)
 
--   [Git - the simple guide](https://rogerdudler.github.io/git-guide/)
+- [Git - the simple guide](https://rogerdudler.github.io/git-guide/)
 
--   [Learn Git Branching](https://learngitbranching.js.org/): visual and interactive way to learn Git on the web
+- [Learn Git Branching](https://learngitbranching.js.org/): visual and interactive way to learn Git on the web
 
--   [Basic Git Workflow](https://uidaholib.github.io/get-git/3workflow.html)
+- [Basic Git Workflow](https://uidaholib.github.io/get-git/3workflow.html)
 
--   [Undo a Git Merge](https://www.warp.dev/terminus/git-undo-merge)
+- [Undo a Git Merge](https://www.warp.dev/terminus/git-undo-merge)
 
--   [Undoing Commits & Changes](https://www.atlassian.com/git/tutorials/undoing-changes)
+- [Undoing Commits & Changes](https://www.atlassian.com/git/tutorials/undoing-changes)
+
+- [Git for humans](https://speakerdeck.com/alicebartlett/git-for-humans) (slide deck by Alice Bartlett)
+
+- [Excuse me, do you have a moment to talk about version control?](https://peerj.com/preprints/3159v2/) (article by Jenny Bryan)
 
 ## GitLab
 
