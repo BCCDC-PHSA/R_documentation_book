@@ -19,3 +19,5 @@
 - [National Parks Palettes](https://github.com/kevinsblake/NatParksPalettes) package
 
 - [PrettyCols](https://nrennie.rbind.io/blog/prettycols/introducing-prettycols/) package
+
+- [ltc](https://loukesio.github.io/ltc-color-palettes/) package (a collection of 32 colour palettes inspired by art, nature, and literature – the paintings and life of Pablo Picasso, Booker Prize novels, Pantone releases – each with a backstory that gives the colours context and meaning)
