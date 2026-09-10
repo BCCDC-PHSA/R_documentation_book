@@ -12,7 +12,7 @@ The [`renv` package](https://cran.r-project.org/web/packages/renv/index.html) is
 
 [RStudio has planned](https://www.rstudio.com/blog/renv-project-environments-for-r/) that `renv` will ultimately replace the Packrat package, so we recommend using `renv`.
 
-### Usage
+## Usage
 
 Please read the very good documentation available for `renv` here: <https://rstudio.github.io/renv/articles/renv.html>
 
@@ -48,25 +48,39 @@ Optional usage steps:
 
     If you don't know the path to the global package cache, please contact [the RPUG chairs](mailto:_BCCDC_RPUG_chairs@bccdc.ca). The above line can be added to your project-local `.Rprofile` at any time, either before or after initializing a new `renv` project.
 
-### Benefits
+## Benefits
 
--   Relatively easy to use.
--   Automatically scans code and installs the packages needed.
--   Installed packages reside in an `renv` folder within the project folder.
--   The lockfile can be shared with collaborators (i.e. through Git or other means) who can restore the library in their own local version of the project folder.
--   Installed packages are always appropriate for the computer configuration running them (e.g., 64-bit Windows, Linux).
--   Packages can be installed into the project `renv` library from any source (i.e. GitHub, internal packages).
--   No dependency on MRAN.
--   `renv` doesn't re-install the same version of a package if already installed for another project to save on disk space.
--   Integrates nicely with RStudio, but can also be used outside of RStudio.
+- Relatively easy to use.
+- Automatically scans code and installs the packages needed.
+- Installed packages reside in an `renv` folder within the project folder.
+- The lockfile can be shared with collaborators (i.e. through Git or other means) who can restore the library in their own local version of the project folder.
+- Installed packages are always appropriate for the computer configuration running them (e.g., 64-bit Windows, Linux).
+- Packages can be installed into the project `renv` library from any source (i.e. GitHub, internal packages).
+- No dependency on MRAN.
+- `renv` doesn't re-install the same version of a package if already installed for another project to save on disk space.
+- Integrates nicely with RStudio, but can also be used outside of RStudio.
 
-### Challenges
+## Challenges
 
--   It is more difficult and sometimes impossible to initialize a new `renv` library with an older version of R, or to restore an `renv` library that was initialized with an older version of R. Package installation may fail if a package was originally installed through a CRAN-available binary, but that binary is no longer available. `renv` will attempt to install the package from sources in this situation, but attempts to install from source can (and often do) fail due to missing system prerequisites for compilation of a package.
--   May require a change in work practices. If collaborators have different computer set-ups, they should work out of their own versions of the project folder instead of multiple users running code from the same folder on the network drive.
--   Sometimes there are folder permissions issues or errors installing packages when using `renv`. These have usually been solvable with various workarounds (see the troubleshooting section below).
+- It is more difficult and sometimes impossible to initialize a new `renv` library with an older version of R, or to restore an `renv` library that was initialized with an older version of R. Package installation may fail if a package was originally installed through a CRAN-available binary, but that binary is no longer available. `renv` will attempt to install the package from sources in this situation, but attempts to install from source can (and often do) fail due to missing system prerequisites for compilation of a package. When this happens, we recommend [moving your project onto a newer version of R](#how-to-renv-new-Rversion).
+- May require a change in work practices. If collaborators have different computer set-ups, they should work out of their own versions of the project folder instead of multiple users developing and running code from the same folder on the network drive.
+- Sometimes there are folder permissions issues or errors installing packages when using `renv`. These have usually been solvable with various workarounds (see the troubleshooting section below).
 
-### Troubleshooting tips
+## Best practices for using `renv`
+
+- Start new projects using the most recent version of R available to you. If you only have an older version of R on your computer, do everything you can to get a new one. You can find when versions of R were released [here](https://cran.r-project.org/bin/windows/base/old/). Versions that were released more than 2-3 years ago are getting old! Versions that have been moved to the CRAN archives are ancient!
+
+- [Move existing projects to the most recent version of R](#how-to-renv-new-Rversion) available to you when the version it is on has become old and you are revisiting the project and doing maintenance.
+
+- When choosing the R version you are going to use for your project, align with what's available on the BCCDC Posit servers and Analytics Platform to maximize compatibility across teams.
+
+- Unless you are intentionally moving a project to a new R version, use the same version of R that is recorded in the `renv.lock` file for the project you are working on, or at least the same Major.Minor version. Using the same R version as your colleagues for that specific project will prevent unnecessary package installation, which takes time and storage space.
+
+- To reduce the amount of time it takes for `renv` to [discover the dependencies](https://rstudio.github.io/renv/reference/dependencies.html) in your project, use a `.renvignore` file to tell `renv` which files and folders to skip. If your project is a Git repository, `renv` will use the project's `.gitignore` files for this purpose if you don't also create a `.renvignore` file.
+
+- If you're having trouble with `renv` in general or related to a specific package, check your user package library (set using the Environment Variable R_LIBS_USER). `renv` copies packages from this folder into the project package library when initializing or restoring an `renv` project, so if there are issues within your user package library, they can get propagated to projects. Either fix the issues in your user package library (probably a good idea anyway!), or initialize the project with an empty project library (`renv::init(bare = T)`) and install packages manually.
+
+## Troubleshooting tips
 
 **Permission denied error when installing a package in a project on the O: drive**
 
@@ -104,9 +118,22 @@ renv::install(exclude = "package_to_exclude")
 
 3.  Run `renv::snapshot()` to record the current state of your project library in the lockfile.
 
-### Procedures
+**`renv::activate()` and `renv::status()` fail to recognize installed packages when project is in the PANDA folder on the O: drive**
 
-**How to use `renv` when running your script outside of RStudio**
+**The problem:** In a project in the PANDA folder on the O: drive, after running `renv::init()` or `renv::restore`, `renv::activate()` or `renv::status()` return "The following package(s) are used in this project, but are not installed". You may also see the following error:
+
+```         
+Error in .make_numeric_version(x, strict, .standard_regexps()$valid_package_version,  : 
+  invalid non-character version specification 'x' (type: logical)
+```
+
+There may be something about how the PANDA folder is set up that is causing this issue to occur.
+
+**Workaround:** [This issue post on GitHub](https://github.com/rstudio/renv/issues/2058) includes some code that can be added to the project's `.Rprofile`. This workaround solves the issue and `renv` works again.
+
+## Procedures
+
+### How to use `renv` when running your script outside of RStudio
 
 Install the `conflicted` package in your project and include the following at the beginning of your script:
 
@@ -128,12 +155,12 @@ renv::load()
 conflicted::conflict_prefer("load", "base")
 ```
 
-**How to update `renv` packages for a new R version**
+### How to update `renv` packages for a new R version {#how-to-renv-new-Rversion}
 
 When to use this procedure: Your project was set up with `renv` under R 3.6.0 (for example). You want to update all the packages and change the R version of the project to 4.2.0 (for example).
 
-1.  Sometimes new versions of R have significant changes compared with previous versions of R and all packages need to be re-installed for the new version (for example, this happened between R 3.4 and R 3.5). Other times, packages compiled under a version of R that is different from the version of R you are using will work just fine, though you may see a warning that they were compiled under a different version. Most R package developers make sure that their packages & functions are backwards-compatible with previous versions, but in rare cases, they may not be and code developed under the prior version may produce different results when run using the newer version of R. Although this happens rarely, it is good practice to evaluate outputs after an update to ensure they are consistent with previous outputs, especially for routine surveillance tasks. To do this, make copies of some of the outputs of the surveillance process. After the update process, you can compare the outputs produced before the update with outputs produced after the update to ensure that moving to a new R version did not change anything.
-2.  Install the new R version on your system, if you have not already done so.
+1.  Run your analysis/pipeline and make copies of some of the outputs in a location where they won't be overwritten on the next run. Most R package developers make sure that their packages & functions are backwards-compatible with previous versions, but in rare cases, they may not be and code developed under the prior version may produce different results when run using the newer version of R. Although this happens rarely, it is good practice to evaluate outputs after an update to ensure they are consistent with previous outputs, especially for routine surveillance tasks.
+2.  Install the new R version on your system, if it is not already installed.
 3.  Open your project in RStudio in a fresh R session with the new R version (`renv` should be activated when you do this; call `renv::activate()` if it doesn't activate on its own). Run the following commands:
 
 ```{r}
@@ -163,7 +190,7 @@ install.packages("path_to_.tar.gz_file",
 
 5.  Test loading the packages needed in your key scripts to make sure everything is working properly.
 6.  Test running the code and producing outputs.
-7.  Check outputs produced under the new version of R against the saved copies of outputs produced under the old version of R (see step 1).\
+7.  Check outputs produced under the new version of R against the saved copies of outputs produced under the old version of R (see step 1).
 8.  Once satisfied that all is well, update the `renv.lock` file:
 
 ```{r}
@@ -174,17 +201,17 @@ renv::snapshot()
 
 9.  Change scheduled tasks to use the new version of Rscript.exe (if applicable).
 10. Delete the folder containing packages for the old version of R from your `renv` project-specific package repository. Keeping the old package folder there while you test everything out will ensure the code can still be run using the old version of R in case something goes wrong during the update process. Deleting it after it is no longer needed will ensure we don't have old and unused versions of packages clogging up space on our network drive.
-11. If you use version control, don't forget to commit the changed `renv.lock` file.
+11. If you use version control, don't forget to commit the modified `renv.lock` file.
 
 Useful resources:
 
--   <https://inbo.github.io/tutorials/tutorials/r_renv_update/>
+- <https://inbo.github.io/tutorials/tutorials/r_renv_update/>
 
-### Resources
+## Resources
 
--   <https://rstudio.github.io/renv/>
--   [Video: Using renv to track the version of your packages in R](https://www.youtube.com/watch?v=yc7ZB4F_dc0)
--   [Video: renv: Project Environments for R](https://www.rstudio.com/resources/rstudioconf-2020/renv-project-environments-for-r/)
+- <https://rstudio.github.io/renv/>
+- [Video: Using renv to track the version of your packages in R](https://www.youtube.com/watch?v=yc7ZB4F_dc0)
+- [Video: renv: Project Environments for R](https://www.rstudio.com/resources/rstudioconf-2020/renv-project-environments-for-r/)
 
 ## Posit Package Manager
 

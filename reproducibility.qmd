@@ -10,26 +10,28 @@
 
 For the sake of our future selves and our colleagues, and for science (!!!), we practise the best practices in this section because they help to make our work reproducible. For instance,
 
--   Using a programming language like R to conduct a statistical analysis or produce a dashboard makes your work reproducible. In contrast, using a spreadsheet or a point-and-click software program makes it much harder to make your work reproducible.
+- Using a programming language like R to conduct a statistical analysis or produce a dashboard makes your work reproducible. In contrast, using a spreadsheet or a point-and-click software program makes it much harder to make your work reproducible.
 
-    -   Always use code statements to load data into your R workspace and to save outputs from your R workspace.
+  - Always use code statements to load data into your R workspace and to save outputs from your R workspace.
 
-    -   Replace any point-and-click actions made during your work with code statements or scripts. When this is not possible, document your actions for the sake of reproducibility!
+  - Replace any point-and-click actions made during your work with code statements or scripts. When this is not possible, document your actions for the sake of reproducibility!
 
--   Setting up your programming environment in the same way as your colleagues save you time and makes your life easier in general. It also makes collaboration easier for everyone (see @sec-r_rstudio_environment).
+- Setting up your programming environment in the same way as your colleagues save you time and makes your life easier in general. It also makes collaboration easier for everyone (see @sec-r_rstudio_environment).
 
--   Organizing your project files in the same way as your colleagues creates consistency for your brain and makes collaboration easier for everyone (see @sec-organizing_files).
+- Organizing your project files in the same way as your colleagues creates consistency for your brain and makes collaboration easier for everyone (see @sec-organizing_files).
 
--   Documenting scripts and creating documentation for projects and repeated tasks is necessary for reproducibility! This includes reading and updating the comments in your script whenever you revisit your code (see @sec-documenting_scripts).
+- Documenting scripts and creating documentation for projects and repeated tasks is necessary for reproducibility! This includes reading and updating the comments in your script whenever you revisit your code (see @sec-documenting_scripts).
 
--   Specifying paths in a platform-independent way and relative to your project folder makes your work more reproducible (see @sec-path_specification).
+- Specifying paths in a platform-independent way and relative to your project folder makes your work more reproducible (see @sec-path_specification).
 
--   Using a good coding style that is consistent with your colleagues makes your code easier to read. It also makes collaboration with Git easier by preventing merge conflicts due to inconsistent coding style (see @sec-coding_style).
+- Using a good coding style that is consistent with your colleagues makes your code easier to read. It also makes collaboration with Git easier by preventing merge conflicts due to inconsistent coding style (see @sec-coding_style).
 
--   Writing and using custom functions, instead of copying-and-pasting code multiple times, makes your work more reproducible (see @sec-creation_use_functions).
+- Writing and using custom functions, instead of copying-and-pasting code multiple times, makes your work more reproducible (see @sec-creation_use_functions).
 
--   Using `renv` for dependency management (see @sec-dependency_management) makes your project reproducible.
+- Using `renv` for dependency management (see @sec-dependency_management) makes your project reproducible.
 
--   Using R Markdown or Quarto (see @sec-quarto) allows you to produce fully reproducible reports, papers, and other types of documents.
+- Using R Markdown or Quarto (see @sec-quarto) allows you to produce fully reproducible reports, papers, and other types of documents.
 
--   Using version control software such as Git (see @sec-version_control_git) offers many benefits both for reproducibility and collaboration.
+- Using version control software such as Git (see @sec-version_control_git) offers many benefits both for reproducibility and collaboration.
+
+- Doing maintenance on projects helps to keep them reproducible over the long-term (see @sec-project_maintenance).

@@ -7,69 +7,69 @@ The standard layout for directories associated with a project *Project_Name* is 
 ::: greybox
 *Project_Name*
 
--   *Project_Name.Rproj*
--   Scripts
-    -   load\_*data1*.R
-    -   load\_*data2*.R
-    -   load\_*data3*.R
-    -   main.R
-    -   clean\_*analysis_dataset_1*.R
-    -   clean\_*analysis_dataset_2*.R
-    -   fn\_*action_word1*.R
-    -   fn\_*action_word2*.R
-    -   do\_*analysis_the_first*.R
-    -   do\_*analysis_the_second*.R
--   Data
-    -   *data1.csv*
-    -   *data2.xlsx*
-    -   *data3.txt*
--   Outputs
-    -   result\_*file_the_first.pdf*
-    -   result\_*file_the_second.html*
-    -   result\_*file_the_third.txt*
-    -   *output_dataset.csv*
-    -   fig\_*blue.png*
-    -   fig\_*red.pdf*
-    -   fig\_*green.wmf*
--   Documents
-    -   *Data dictionary*
-    -   *Project documentation*
-    -   *Analysis plan*
-    -   *Spec docs*
-    -   *Draft report*
-    -   *Final report*
-    -   *Etc.*
+- *Project_Name.Rproj*
+- Scripts
+  - load\_*data1*.R
+  - load\_*data2*.R
+  - load\_*data3*.R
+  - main.R
+  - clean\_*analysis_dataset_1*.R
+  - clean\_*analysis_dataset_2*.R
+  - fn\_*action_word1*.R
+  - fn\_*action_word2*.R
+  - do\_*analysis_the_first*.R
+  - do\_*analysis_the_second*.R
+- Data
+  - *data1.csv*
+  - *data2.xlsx*
+  - *data3.txt*
+- Outputs
+  - result\_*file_the_first.pdf*
+  - result\_*file_the_second.html*
+  - result\_*file_the_third.txt*
+  - *output_dataset.csv*
+  - fig\_*blue.png*
+  - fig\_*red.pdf*
+  - fig\_*green.wmf*
+- Documents
+  - *Data dictionary*
+  - *Project documentation*
+  - *Analysis plan*
+  - *Spec docs*
+  - *Draft report*
+  - *Final report*
+  - *Etc.*
 
 Text in italics is to be changed according to the specific project. Other text is recommended. Please avoid using your name or initials in project folder names because colleagues may collaborate on the project with you.
 :::
 
 ## RStudio projects
 
--   We recommend you create an RStudio project for your project if you are using RStudio. Positron has [workspaces for project-oriented workflows](https://positron.posit.co/migrate-rstudio-rproj.html).
+- We recommend you create an RStudio project for your project if you are using RStudio. Positron has [workspaces for project-oriented workflows](https://positron.posit.co/migrate-rstudio-rproj.html).
 
--   Save the RStudio Project file (e.g. *Project_Name.Rproj*) at the top level of the directory so that it is associated with the entire project directory rather than just the scripts directory.
+- Save the RStudio Project file (e.g. *Project_Name.Rproj*) at the top level of the directory so that it is associated with the entire project directory rather than just the scripts directory.
 
--   An RStudio project has its own directory, workspace, history and source documents so different analyses that you are working on are kept completely separate from each other.
+- An RStudio project has its own directory, workspace, history and source documents so different analyses that you are working on are kept completely separate from each other.
 
--   When you open a project (using File/Open Project in RStudio or by double--clicking on the .Rproj file outside of RStudio), the working directory will automatically be set to the directory that the .RProj file is located in. You can then use relative file paths instead of absolute file paths. This makes your project portable and makes collaboration easier.
+- When you open a project (using File/Open Project in RStudio or by double--clicking on the .Rproj file outside of RStudio), the working directory will automatically be set to the directory that the .RProj file is located in. You can then use relative file paths instead of absolute file paths. This makes your project portable and makes collaboration easier.
 
--   Within the RStudio IDE, you can easily create a local Git repository for your Rstudio project directory as long as Git is installed on the computer you are using.
+- Within the RStudio IDE, you can easily create a local Git repository for your Rstudio project directory as long as Git is installed on the computer you are using.
 
--   Nesting a new RStudio project within an existing RStudio project can be done, but a new Git repository cannot be nested within an existing Git repository. Keep this in mind when organizing and setting up your project.
+- Nesting a new RStudio project within an existing RStudio project can be done, but a new Git repository cannot be nested within an existing Git repository. Keep this in mind when organizing and setting up your project.
 
 ### Resources
 
--   <https://support.posit.co/hc/en-us/articles/200526207-Using-RStudio-Projects>
+- <https://support.posit.co/hc/en-us/articles/200526207-Using-RStudio-Projects>
 
--   [Project-oriented workflow](https://www.tidyverse.org/blog/2017/12/workflow-vs-script/)
+- [Project-oriented workflow](https://www.tidyverse.org/blog/2017/12/workflow-vs-script/)
 
--   [An Introduction to R: Projects in RStudio](https://intro2r.com/rsprojs.html)
+- [An Introduction to R: Projects in RStudio](https://intro2r.com/rsprojs.html)
 
--   [The Epidemiologist R Handbook: R projects](https://epirhandbook.com/en/new_pages/r_projects.html)
+- [The Epidemiologist R Handbook: R projects](https://epirhandbook.com/en/new_pages/r_projects.html)
 
--   [R for Epidemiology: R projects](https://www.r4epi.com/chapters/r_projects/projects)
+- [R for Epidemiology: R projects](https://www.r4epi.com/chapters/r_projects/projects)
 
--   [RStudio Projects and Working Directories: A beginner's guide](https://martinctc.github.io/blog/rstudio-projects-and-working-directories-a-beginner%27s-guide/)
+- [RStudio Projects and Working Directories: A beginner's guide](https://martinctc.github.io/blog/rstudio-projects-and-working-directories-a-beginner%27s-guide/)
 
 ## Sub-projects
 
@@ -78,40 +78,56 @@ Larger projects often have multiple components/sections or sub-analyses. For exa
 ::: greybox
 *Project_Name*
 
--   documents
--   *project_name*\_pipeline
-    -   *project_name*\_pipeline.Rproj
-    -   scripts
-    -   data
-    -   outputs
--   *project_name*\_dashboard
-    -   *project_name*\_dashboard.Rproj
-    -   scripts
-    -   data
-    -   outputs
+- documents
+- *project_name*\_pipeline
+  - *project_name*\_pipeline.Rproj
+  - scripts
+  - data
+  - outputs
+- *project_name*\_dashboard
+  - *project_name*\_dashboard.Rproj
+  - scripts
+  - data
+  - outputs
 
 Text in italics is to be changed according to the specific project. Other text is recommended. Please avoid using your name or initials in project folder names because colleagues may collaborate on the project with you.
 :::
 
 ## Scripts (or Code)
 
+### Load
+
 Scripts with a name starting with *load* should do just that: load input data file(s) from the project-specific Data directory or from outside data sources like a database. No cleaning up, no joining, no renaming, etc. Just load.
+
+### Clean
 
 Scripts with a name starting with *clean* should take data structures created by the loading programs and combine them, join them, rename things in them, etc. to create a dataset that is ready for analysis with no further data manipulation needed.
 
+### Func
+
 Scripts with a name starting with *fn* or *func* should define one or more functions. Typically, functions should *do* something; hence, the name of the function will usually be an action word.
+
+How to organize functions in project? This advice is for R packages, but it applies well to custom functions used in projects as well: "While you’re free to arrange functions into files as you wish, the two extremes are bad: don’t put all functions into one file and don’t put each function into its own separate file. This advice should inform your general policy, but there are exceptions to every rule. If a specific function is very large or has lots of documentation, it can make sense to give it its own file, named after the function. More often, a single .R file will contain multiple function definitions: such as a main function and its supporting helpers, a family of related functions, or some combination of the two." ([source](https://r-pkgs.org/code.html))
+
+If you have lots of function script files, consider putting them in a folder called 'Functions' within the 'Scripts' folder.
+
+### Do
+
+Scripts with a name starting with *do* should do the analysis, using the analysis-ready data created by the *clean* scripts and the functions defined in *fn* or *func* scripts.
+
+### Main
 
 The script named *main* or *master* should consist of:
 
--   Helpful header info (see @sec-documenting_scripts)
+- Helpful header info (see @sec-documenting_scripts)
 
--   Global variables
+- Library calls loading the libraries/packages needed for the complete job
 
--   Library calls loading the libraries/packages needed for the complete job
+- Global variables / parameters useful for defining where data is kept and where results are stored (paths, dates, etc.)
 
--   Meta variables useful for defining where data is kept and where results are stored (paths, dates, etc.)
+- Source calls loading the custom functions used in the process
 
--   Series of calls to subscripts (load, clean, fn, and do scripts)
+- Series of calls to subscripts (load, clean, fn, and do scripts)
 
 ## Data
 
@@ -123,11 +139,11 @@ Note that the one kind of output file that might be stored in this folder is a m
 
 The Documents folder should contain informational and metadata files such as:
 
--   Data dictionary
--   Code documentation
--   Analysis plan
--   Project plan
--   Data sharing agreement
+- Data dictionary
+- Code documentation
+- Analysis plan
+- Project plan
+- Data sharing agreement
 
 ## Outputs (or Results)
 
@@ -139,7 +155,7 @@ The key ideas:
 
 2.  Always use code statements to generate results. For example, don't use menus to "Save to file?" any results, intermediate data sets, or figures that you need to keep.
 
-3.  Always use a unique filename for any result (at least, unique within the project). That makes it easy to search all code looking for the statements that generated the result. Consider programatically adding a date/time stamp to the filenname if appropriate for your project.
+3.  Always use a unique filename for any result (at least, unique within the project). That makes it easy to search all code looking for the statements that generated the result. Consider programatically adding a date/time stamp to the filename if appropriate for your project.
 
 4.  Ideally, insert header/footer information into the result to encode the date on which the result was generated and the file which generated it.
 

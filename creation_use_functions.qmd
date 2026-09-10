@@ -2,65 +2,65 @@
 
 ## What is a function?
 
--   A self-contained module of code that accomplishes a specific task ([source](https://hbctraining.github.io/Intro-to-R/lessons/03_introR-functions-and-arguments.html)).
+- A self-contained module of code that accomplishes a specific task ([source](https://hbctraining.github.io/Intro-to-R/lessons/03_introR-functions-and-arguments.html)).
 
--   Three main types of functions in R ([source](https://www.datacamp.com/tutorial/functions-in-r-a-tutorial)):
+- Three main types of functions in R ([source](https://www.datacamp.com/tutorial/functions-in-r-a-tutorial)):
 
-    -   Built-in functions
+  - Built-in functions
 
-    -   Functions available in R packages
+  - Functions available in R packages
 
-    -   User-defined functions
+  - User-defined functions
 
--   Functions have this structure
+- Functions have this structure
 
-    ```{r}
-    #| eval: false
+  ```{r}
+  #| eval: false
 
-    name_of_function <- function(argument1, argument2) {
-        statements or code that does something
-        return(something)
-    }
+  name_of_function <- function(argument1, argument2) {
+      statements or code that does something
+      return(something)
+  }
 
-    ```
+  ```
 
--   When **defining the function** you will want to provide the **list of arguments required** (inputs and/or options to modify behaviour of the function), and wrapped between curly brackets place the **tasks that are being executed on/using those arguments**. The argument(s) can be any type of object (like a scalar, a matrix, a dataframe, a vector, a logical, etc), and it’s not necessary to define what it is in any way.
+- When **defining the function** you will want to provide the **list of arguments required** (inputs and/or options to modify behaviour of the function), and wrapped between curly brackets place the **tasks that are being executed on/using those arguments**. The argument(s) can be any type of object (like a scalar, a matrix, a dataframe, a vector, a logical, etc), and it’s not necessary to define what it is in any way.
 
--   Finally, you can **“return” the value of the object from the function**, meaning pass the value of it into the global environment. The output of the last line of code in the function is what the function returns.
+- Finally, you can **“return” the value of the object from the function**, meaning pass the value of it into the global environment. The output of the last line of code in the function is what the function returns.
 
--   The important idea behind functions is that objects that are created within the function are local to the environment of the function – they don’t exist outside of the function.
+- The important idea behind functions is that objects that are created within the function are local to the environment of the function – they don’t exist outside of the function.
 
 ## When to consider writing a custom function?
 
--   If you find yourself copying and pasting code, and then changing bits and pieces of the code you pasted...
+- If you find yourself copying and pasting code, and then changing bits and pieces of the code you pasted...
 
--   If there is a task or a series of tasks you need to do and you find yourself having to repeat it multiple times...
+- If there is a task or a series of tasks you need to do and you find yourself having to repeat it multiple times...
 
--   If you're running a data / analysis pipeline and are finding that your global environment is getting really cluttered with temporary objects...
+- If you're running a data / analysis pipeline and are finding that your global environment is getting really cluttered with temporary objects...
 
--   If you have a large block of code and it is getting unwieldy or unorganized...
+- If you have a large block of code and it is getting unwieldy or unorganized...
 
--   If you find yourself building a lot of loops...
+- If you find yourself building a lot of loops...
 
--   If there isn't an existing function in an R package that does what you need to do...
+- If there isn't an existing function in an R package that does what you need to do...
 
--   If you want to easily share your code with others...
+- If you want to easily share your code with others...
 
--   If you want to be able to more easily test your code for quality assurance purposes...
+- If you want to be able to more easily test your code for quality assurance purposes...
 
--   Hadley Wickham says in [R for Data Science](https://r4ds.hadley.nz/functions.html): "A good rule of thumb is to consider writing a function whenever you’ve copied and pasted a block of code more than twice (i.e. you now have three copies of the same code)."
+- Hadley Wickham says in [R for Data Science](https://r4ds.hadley.nz/functions.html): "A good rule of thumb is to consider writing a function whenever you’ve copied and pasted a block of code more than twice (i.e. you now have three copies of the same code)."
 
 ## Benefits of writing custom functions
 
 From [R for Data Science](https://r4ds.hadley.nz/functions.html):
 
--   Prevent incidental mistakes that inevitably occur when you copy and paste (e.g. updating a variable name in one place, but not in another).
+- Prevent incidental mistakes that inevitably occur when you copy and paste (e.g. updating a variable name in one place, but not in another).
 
--   You can give a function an evocative name that makes your code easier to understand.
+- You can give a function an evocative name that makes your code easier to understand.
 
--   As requirements change, you only need to update code in one place, instead of many.
+- As requirements change, you only need to update code in one place, instead of many.
 
--   It makes it easier to reuse work from project-to-project, increasing your productivity over time.
+- It makes it easier to reuse work from project-to-project, increasing your productivity over time.
 
 ## Steps to writing a function ([source](https://www.uvm.edu/~tdonovan/RforFledglings/writing-functions.html))
 
@@ -78,99 +78,101 @@ Although we can write out the steps for writing a function as a linear process, 
 
 ## Common types of functions ([source](https://r4ds.hadley.nz/functions.html))
 
--   Vector functions take one or more vectors as input and return a vector as output.
+- Vector functions take one or more vectors as input and return a vector as output.
 
-    ```{r}
-    #| eval: false
+  ```{r}
+  #| eval: false
 
-    my_data <- my_data %>%
-      mutate(Year = lubridate::year(Date),
-             new_column = custom_vector_function(my_column))
+  my_data <- my_data %>%
+    mutate(Year = lubridate::year(Date),
+           new_column = custom_vector_function(my_column))
 
-    ```
+  ```
 
--   Data frame functions take a data frame as input and return a data frame as output.
+- Data frame functions take a data frame as input and return a data frame as output.
 
-    ```{r}
-    #| eval: false
+  ```{r}
+  #| eval: false
 
-    my_data <- my_data %>%
-      mutate(Year = lubridate::year(Date)) %>%
-      custom_df_function(dat = .,
-                         arg2 = my_other_object)
+  my_data <- my_data %>%
+    mutate(Year = lubridate::year(Date)) %>%
+    custom_df_function(dat = .,
+                       arg2 = my_other_object)
 
-    ```
+  ```
 
--   Plot functions that take a data frame as input and return a plot as output.
+- Plot functions that take a data frame as input and return a plot as output.
 
 ## Scoping and side effects ([source](https://dept.stat.lsa.umich.edu/~jerrick/courses/stat701/notes/functions.html)) {.smaller}
 
 Scope is an important and really complicated topic for functions - the short version is this:
 
--   Any object created inside a function (including arguments passed to it) are destroyed when the functions returns.
+- Any object created inside a function (including arguments passed to it) are destroyed when the functions returns.
 
--   If an object is called within the function, but it doesn’t exist inside the function, R will look for an object with that name outside the function.
+- If an object is called within the function, but it doesn’t exist inside the function, R will look for an object with that name outside the function.
 
-    -   R functions should have no “side effects” - never modify an external object.
+  - R functions should have no “side effects” - never modify an external object.
 
-    -   Pass objects needed within the function as arguments, rather than relying on the scoping rules to find objects in the global environment. The latter approach can be prone to error and makes debugging harder.
+  - Pass objects needed within the function as arguments, rather than relying on the scoping rules to find objects in the global environment. The latter approach can be prone to error and makes debugging harder.
 
 ## Best practices for writing functions
 
 ### Do:
 
--   If your function is long and complex, consider breaking your function up into a set of smaller, shorter, and simpler functions.
+- If your function is long and complex, consider breaking your function up into a set of smaller, shorter, and simpler functions.
 
--   Be explicit about functions you are calling within your custom function (e.g. dplyr::filter() instead of filter()).
+- Be explicit about functions you are calling within your custom function (e.g. dplyr::filter() instead of filter()).
 
--   Use [good coding style](#coding-style), including indentation.
+- Use [good coding style](#coding-style), including indentation.
 
--   Consider adding [error handling](https://posit-connect.bccdc.ca/rpug_2023-10-18_error_handling/) to your function to help future users by giving some feedback on how to avoid misuse of the function (e.g. stop(), warn(), message(), and tryCatch()).
+- Consider adding [error handling](https://posit-connect.bccdc.ca/rpug_2023-10-18_error_handling/) to your function to help future users by giving some feedback on how to avoid misuse of the function (e.g. stop(), warn(), message(), and tryCatch()).
 
--   [Document your function](#documenting-functions).
+- [Document your function](#documenting-functions).
 
-    -   At the very least, you should put a header above your function that includes a brief description of your function, the arguments of your function, and the return value.
-    -   Bonus points if you use [`roxygen2` syntax](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html) to document your function!
-    -   If you use `roxygen2` syntax at the beginning of your function, and you load the [`docstring` package](https://cran.r-project.org/web/packages/docstring/vignettes/docstring_intro.html), your function documentation will display like any other R help file when you call `?function_name` or `help(function_name)`.
+  - At the very least, you should put a header above your function that includes a brief description of your function, the arguments of your function, and the return value.
+  - Bonus points if you use [`roxygen2` syntax](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html) to document your function!
+  - If you use `roxygen2` syntax at the beginning of your function, and you load the [`docstring` package](https://cran.r-project.org/web/packages/docstring/vignettes/docstring_intro.html), your function documentation will display like any other R help file when you call `?function_name` or `help(function_name)`.
+
+- If you find yourself writing a bunch of if-else logic inside your function to handle different scenarios, do consider whether this could be handled more concisely and explicitly by passing in some parameters as arguments to the function.
 
 ### Don't:
 
--   Don't load packages from within a function.
+- Don't load packages from within a function using `library()` or `require()`. This hides dependencies where they won't be noticed by a new person running your code and doing this can cause unintended side effects. Instead, use explicit namespaces by using the `package::function()` syntax.
 
--   Don't source outside scripts from within a function.
+- Don't source outside scripts from within a function.
 
--   Don't hide file paths inside functions; instead pass file paths as arguments into the function.
+- Don't hide file paths inside functions; instead pass file paths as arguments into the function. Sometimes upstream changes are made to folder hierarchies and it's a real pain if you have to hunt though all of your functions to find and changes all of the file paths.
 
 ## Tidy evaluation
 
--   [rlang 0.4.0](https://www.tidyverse.org/blog/2019/06/rlang-0-4-0/)
+- [rlang 0.4.0](https://www.tidyverse.org/blog/2019/06/rlang-0-4-0/)
 
--   [Using ggplot2 in packages](https://ggplot2.tidyverse.org/dev/articles/ggplot2-in-packages.html)
+- [Using ggplot2 in packages](https://ggplot2.tidyverse.org/dev/articles/ggplot2-in-packages.html)
 
--   [Tidy Evaluation](https://brad-cannell.github.io/r_notes/tidy-evaluation.html)
+- [Tidy Evaluation](https://brad-cannell.github.io/r_notes/tidy-evaluation.html)
 
 ## Debugging
 
--   [Debugging with the RStudio IDE](https://support.posit.co/hc/en-us/articles/205612627-Debugging-with-the-RStudio-IDE)
+- [Debugging with the RStudio IDE](https://support.posit.co/hc/en-us/articles/205612627-Debugging-with-the-RStudio-IDE)
 
--   [R for Fledglings section on Debugging](https://www.uvm.edu/~tdonovan/RforFledglings/writing-functions.html#debugging)
+- [R for Fledglings section on Debugging](https://www.uvm.edu/~tdonovan/RforFledglings/writing-functions.html#debugging)
 
 ## Resources on writing functions
 
--   [R for Data Science chapter on Functions](https://r4ds.hadley.nz/functions.html)
+- [R for Data Science chapter on Functions](https://r4ds.hadley.nz/functions.html)
 
--   [How to Write Functions in R (with 18 Code Examples)](https://www.dataquest.io/blog/write-functions-in-r/)
+- [How to Write Functions in R (with 18 Code Examples)](https://www.dataquest.io/blog/write-functions-in-r/)
 
--   [Writing R Functions](https://dept.stat.lsa.umich.edu/~jerrick/courses/stat701/notes/functions.html)
+- [Writing R Functions](https://dept.stat.lsa.umich.edu/~jerrick/courses/stat701/notes/functions.html)
 
--   [R for Fledglings chapter on Writing Functions](https://www.uvm.edu/~tdonovan/RforFledglings/writing-functions.html)
+- [R for Fledglings chapter on Writing Functions](https://www.uvm.edu/~tdonovan/RforFledglings/writing-functions.html)
 
--   [Writing Better R Functions – Best Practices and Tips](https://towardsdatascience.com/writing-better-r-functions-best-practices-and-tips-d48ef0691c24/)
+- [Writing Better R Functions – Best Practices and Tips](https://towardsdatascience.com/writing-better-r-functions-best-practices-and-tips-d48ef0691c24/)
 
--   [Using Function in R Tutorial](https://www.datacamp.com/tutorial/functions-in-r-a-tutorial)
+- [Using Function in R Tutorial](https://www.datacamp.com/tutorial/functions-in-r-a-tutorial)
 
--   [Introduction to R Functions and their arguments](https://hbctraining.github.io/Intro-to-R/lessons/03_introR-functions-and-arguments.html)
+- [Introduction to R Functions and their arguments](https://hbctraining.github.io/Intro-to-R/lessons/03_introR-functions-and-arguments.html)
 
--   [Error handling in R](https://posit-connect.bccdc.ca/rpug_2023-10-18_error_handling/) (presentation to the BCCDC RPUG on 2023-10-18)
+- [Error handling in R](https://posit-connect.bccdc.ca/rpug_2023-10-18_error_handling/) (presentation to the BCCDC RPUG on 2023-10-18)
 
--   [Strategies & best practices for writing custom functions](https://posit-connect.bccdc.ca/rpug_2025-04-03_writing_functions/) (presentation to the BCCDC RPUG on 2025-04-03)
+- [Strategies & best practices for writing custom functions](https://posit-connect.bccdc.ca/rpug_2025-04-03_writing_functions/) (presentation to the BCCDC RPUG on 2025-04-03)
