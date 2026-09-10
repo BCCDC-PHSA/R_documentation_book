@@ -43,6 +43,7 @@ book:
         - creation_use_functions.qmd
         - dependency_management.qmd
         - bccdc_standards_outputs.qmd
+        - project_maintenance.qmd
     - creating_packages.qmd
     - advanced_methods.qmd
     - automating_scripts.qmd

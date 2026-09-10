@@ -1,0 +1,14 @@
+# Project maintenance {#sec-project_maintenance}
+
+We tend to focus most of our time and energy on developing new projects, but maintenance of existing projects is important work as well.
+
+## Project maintenance checklist
+
+- [ ] Consider whether the project should be moved to a newer R version and/or packages should be updated.
+- [ ] Review and update project documentation and in-line comments.
+- [ ] Clean up coding style if needed.
+- [ ] Clean up code in general for efficiency and to incorporate new knowledge and skills.
+- [ ] Clean up files and folders.
+- [ ] Delete temporary files and folders.
+- [ ] Delete or update outdated files and folders.
+- [ ] Delete package library folders for R versions that are no longer being used.
