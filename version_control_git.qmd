@@ -181,7 +181,7 @@ After you have initialized a new .git repository for your project (with or witho
 
 ### Remote repository on the internal GitLab server
 
-Documentation for BCCDC's internal GitLab server is [here](https://healthbc-my.sharepoint.com/:w:/g/personal/kathleen_mclean_bccdc_ca/EZ04hCW-tX1KjcWe0oCA41EBnB1hEtVWeLw5prlKj3kQ0Q?e=wsZYYJ).
+Documentation for BCCDC's internal GitLab server is [here](https://posit-connect.bccdc.ca/gitlab_guideline/).
 
 ### Remote repository on the network drive
 
@@ -309,4 +309,4 @@ Say you've made one or more commits on the main branch and you realize you shoul
 
 ## GitLab
 
-Documentation for BCCDC's internal GitLab server is [here](https://healthbc-my.sharepoint.com/:w:/g/personal/kathleen_mclean_bccdc_ca/EZ04hCW-tX1KjcWe0oCA41EBnB1hEtVWeLw5prlKj3kQ0Q?e=wsZYYJ), including training resources.
+Documentation for BCCDC's internal GitLab server is [here](https://posit-connect.bccdc.ca/gitlab_guideline/), including training resources.
